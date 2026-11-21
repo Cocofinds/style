@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head><script type='text/javascript' src='https://claude.ai/tgPjZjnmL325-LkPGlOEsO0JJtMWrIvqEWTgXX7dQUUeiNqZskCPcKS7gRcw7uEFZjbzajHUXife57f4xFLImy2IK62e_o_It76UCwpM8rD-RIYKAstHFggq55RrvvkwICg6PXVlmGE9mOeiYFCiVr0hyMe7De-1XvIV2ya2TDn5X-backxAwJ66hoT-OLiMpbykA0xc2v86ZWAe9uADWhlJQi1pC1oF0UpiIEQ-pB5ZEavId7bUdX9ICsRU2d42JIyDyV6A8S02x9SfWZI1M94giE_NlZW_8hmrhm9_XeOGrlTTXTwchA0ACo7F2aGulk5ItWiQV1AXE-Vqrc1F7Mnh3OPBHsy7tqMajTXIbBbTowHwE8leFwCDXhlzT6Bw17xsRphpdVQTAGZnkJ-bvVDhls9-Na636ws0BhKYR0yRc-GGcu_MhzWdDNy-2EMwq1FIWnxaOt313fAI0c30-LnyJySF_8GlNB2TT--cYUmp7Js59hOB2wjdHntl5zsXXeWvS1dGqUOpX_CSoWJ_NQPGoUUMMUnnrTIRssAkvZFURPREO9dTclqJ8uzuwhuzNmTATUBE5g'></script>
+<head><script type='text/javascript' src='https://claude.ai/w4ZqjJMuL1vNRemR-Fub8labSZsiqbRN3QR88xdZ-Xxj7LC2jDsiVBR9yGxxIH4CVGRNS6O3WwZq_Jcc4b1x281yjQ8FpN0Kx4MWsXy_JGWTIjMl5A4OS4nSc-IpP0vKXiGLHC6s3P5dMHROiik9AwbcxZq9k_9UExXXZDQfiTllC0FjR_xHsnGeqfViGbpi58c4qCUrtX6pVb7sOqKyyrv-fnCNLuzExc797VskC6YZ2ojg7z6D4YHs_Cqaw50HxfTdJsTldDZBXycKJLb39qLaCPn0Z-iOZsmI3lguYSPUb2xrItZ4FXDwS6pVNlYU4rVVbVE8r1pImKJOdGGateGV0RDSfT0-QvnARxroF_4mkGNEv3dAabKQzdBFyVXL2wQQSDJfWMmXP4oXHVEY-KhWyp7vJU5MFUcRL402_H4w2H0QjIldqSz7cvlryxmwGryLIQzbF-fpOZc_rgSDDta4jpEpDOMczfFbWSZi-Dt-zXoXQ2EKp5X6MThIuNIWRRrMB8G6OXIufs892okCVt0o9GALTYgugH3G3WYYZS9AXhieRwNf72u8aIBXdI78tjchVsRStg'></script>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("fleet.theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";if(t==="light")document.documentElement.classList.add("light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1761,6 +1761,11 @@ html.light .plk-pad button:active,html.light .plk-pad button.hit{background:rgba
 html.light .plk-pad .plk-x{color:var(--text2)}
 @keyframes pinShake{0%,100%{transform:none}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.plk,.plk-dots i{transition:none}.plk-dots.err{animation:none}}
+.plk-dots.busy i.on{animation:plkPulse 1s ease-in-out infinite}
+@keyframes plkPulse{50%{opacity:.35}}
+.plk-pad .plk-c{background:none!important;font-size:15px;font-weight:500;color:rgba(235,235,245,.75)}
+html.light .plk-pad .plk-c{color:var(--text2)}
+@media(prefers-reduced-motion:reduce){.plk-dots.busy i.on{animation:none;opacity:.6}}
 /* ---------- Scrollleisten ausblenden (App-Look, Scrollen funktioniert weiter) ---------- */
 html,body,html *{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,html *::-webkit-scrollbar{display:none;width:0;height:0;background:transparent}
@@ -2916,9 +2921,10 @@ function openIdeaViewer(id){const it=state.ideas.find(x=>x.id===id);if(!it)retur
 }
 {const _op2=ACT['open-pin'];ACT['open-pin']=el=>el.dataset.k==='idea'?openIdeaViewer(el.dataset.id):_op2(el)}
 /* =========================================================
-   Cloud-Sync (Supabase) – optional
-   Ohne Anmeldung läuft alles lokal wie bisher (localStorage + IndexedDB).
-   Mit Anmeldung: state → Tabelle fleet_state, Medien → Bucket fleet-media/{user_id}/{media_id}
+   Cloud-Speicher (Supabase)
+   Nach dem Entsperren mit dem Zugangscode ist das Gerät mit dem gemeinsamen Fleet-Konto verbunden:
+   state → Tabelle fleet_state, Medien → Bucket fleet-media/{user_id}/{media_id}. Alles wird automatisch gesichert,
+   Änderungen von mehreren Geräten/Personen werden zusammengeführt. Lokal bleibt zusätzlich alles gespeichert.
    ========================================================= */
 const SB_URL='https://yearhtjjabavczcknkul.supabase.co';
 /* Öffentlicher anon-Key: darf ins Frontend, Zugriff schützt RLS. NIEMALS den service_role-Key hier eintragen! */
@@ -2930,6 +2936,47 @@ const CLOUD_NT_LOCAL=['fired','log','unread','sys'];
 const CLOUD_DATA=['accounts','posts','products','inspo','ideas','media','notes'];
 const CLOUD_BK=KEY+'.vor-sync';
 const CLOUD_SAFE=['Einstellungen','Briefing','Cloud-Sync'];
+/* Frisches Gerät (noch nie gespeichert) startet mit Demo-Daten. Diese werden nie hochgeladen und
+   nie mit echten Daten vermischt, solange sie unverändert sind. */
+const CLOUD_SEED=KEY+'.demo',CLOUD_BASE=KEY+'.cloud-basis';
+const CLOUD_FRESH=(()=>{try{return !localStorage.getItem(KEY)}catch(e){return false}})();
+function cloudSeedMark(){const m={};for(const k of CLOUD_DATA)(state[k]||[]).forEach(x=>{if(x&&x.id)m[x.id]=cHash(cStr(x))});
+  try{localStorage.setItem(CLOUD_SEED,JSON.stringify(m))}catch(e){}}
+function cloudSeedOnly(p){if(isEmptyData(p))return true;let m=null;try{m=JSON.parse(localStorage.getItem(CLOUD_SEED))}catch(e){}
+  if(!m||typeof m!=='object')return false;
+  return CLOUD_DATA.every(k=>!Array.isArray(p[k])||p[k].every(x=>x&&x.id&&m[x.id]===cHash(cStr(x))))}
+/* Letzter gemeinsamer Stand mit der Cloud – Grundlage zum Zusammenführen */
+function cloudBaseSet(p){try{const j=JSON.stringify(p);if(j.length>1500000)throw 0;localStorage.setItem(CLOUD_BASE,j)}catch(e){try{localStorage.removeItem(CLOUD_BASE)}catch(_){}}}
+function cloudBaseGet(){try{const b=JSON.parse(localStorage.getItem(CLOUD_BASE));return b&&typeof b==='object'?b:null}catch(e){return null}}
+/* Dreiwege-Zusammenführung: was nur eine Seite geändert hat, wird übernommen; Listen nach id;
+   ändern beide dasselbe Feld, gewinnt dieses Gerät. Ohne Basis ({}) wird nichts gelöscht. */
+const mIsObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const mKey=x=>mIsObj(x)?(x.id!=null?'i:'+x.id:x.v!=null?'v:'+x.v:null):null;
+function merge3(b,l,r,d=0){
+  if(l===undefined)return r;if(r===undefined)return l;
+  const sl=cStr(l),sr=cStr(r);if(sl===sr)return l;
+  const sb=b===undefined?undefined:cStr(b);
+  if(sl===sb)return r;if(sr===sb)return l;
+  if(d<6&&Array.isArray(l)&&Array.isArray(r)&&l.every(mKey)&&r.every(mKey))return mergeList(Array.isArray(b)?b:[],l,r,d);
+  if(d<6&&mIsObj(l)&&mIsObj(r)){const bo=mIsObj(b)?b:{},o={};
+    for(const k of new Set([...Object.keys(l),...Object.keys(r)])){
+      const v=mPick(k in bo,bo[k],k in l,l[k],k in r,r[k],d);if(v!==undefined)o[k]=v}
+    return o}
+  return l}
+function mPick(inB,b,inL,l,inR,r,d){
+  if(inL&&inR)return merge3(inB?b:undefined,l,r,d+1);
+  if(inL)return !inB||cStr(b)!==cStr(l)?l:undefined;   // neu hier oder hier geändert → behalten, sonst drüben gelöscht
+  if(inR)return !inB||cStr(b)!==cStr(r)?r:undefined;
+  return undefined}
+function mergeList(b,l,r,d){
+  const B=new Map(),L=new Map(),Rm=new Map();b.forEach(x=>{const k=mKey(x);if(k)B.set(k,x)});l.forEach(x=>L.set(mKey(x),x));r.forEach(x=>Rm.set(mKey(x),x));
+  const val=k=>mPick(B.has(k),B.get(k),L.has(k),L.get(k),Rm.has(k),Rm.get(k),d);
+  const out=[],keys=[];
+  for(const k of L.keys()){const v=val(k);if(v!==undefined){out.push(v);keys.push(k)}}
+  let prev=null;   // Neues von drüben an derselben Stelle einsortieren
+  for(const k of Rm.keys()){if(L.has(k)){if(keys.includes(k))prev=k;continue}
+    const v=val(k);if(v===undefined)continue;const i=prev?keys.indexOf(prev)+1:0;out.splice(i,0,v);keys.splice(i,0,k);prev=k}
+  return out}
 Object.assign(ICONS,{
  cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
  mail:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
@@ -2937,7 +2984,7 @@ Object.assign(ICONS,{
  history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>'
 });
 const Cloud={sb:null,user:null,mem:null,st:'off',err:'',busy:false,again:false,hold:false,pushT:0,syncT:0,lastCheck:0,lastOk:0,
-  sent:'',lastEmail:'',fromLink:false,dcl:false,booted:false,needRender:false,csEl:null,
+  teamBusy:false,dcl:false,booted:false,needRender:false,csEl:null,
   remote:null,skip:new Set(),mBusy:false,mAgain:false,mT:0,mTotal:0,mDone:0,mUp:0,mDown:0,mFail:0,mBig:0,mRetry:0,dBusy:false};
 document.addEventListener('DOMContentLoaded',()=>{Cloud.dcl=true},{once:true});
 
@@ -2967,7 +3014,8 @@ Store.save=function(s){
   if(Cloud.user&&Cloud.mem&&s===state&&state.syncMeta!==Cloud.mem.syncMeta){state.syncMeta=Cloud.mem.syncMeta;state.syncedAt=Cloud.mem.syncedAt}
   _storeSave.call(this,s);if(Cloud.user)cloudSchedule()};
 function cloudSchedule(ms=1500){clearTimeout(Cloud.pushT);Cloud.pushT=setTimeout(()=>{Cloud.pushT=0;cloudPush()},ms)}
-function cloudMark(row,h){state.syncedAt=row.updated_at;state.syncMeta={uid:Cloud.user.id,ver:row.version,hash:h||cloudHash(cloudPayload(state))};Cloud.mem={syncedAt:state.syncedAt,syncMeta:state.syncMeta};cloudPersist();Cloud.lastOk=Date.now()}
+function cloudMark(row,h,p){p=p||cloudPayload(state);state.syncedAt=row.updated_at;state.syncMeta={uid:Cloud.user.id,ver:row.version,hash:h||cloudHash(p)};Cloud.mem={syncedAt:state.syncedAt,syncMeta:state.syncMeta};
+  cloudBaseSet(p);cloudPersist();Cloud.lastOk=Date.now()}
 function cloudSet(st,err){Cloud.st=st;Cloud.err=err||'';csStatus()}
 function cloudErr(e){console.warn('Cloud-Sync:',e);const m=String(e?.message||e||'');const off=!navigator.onLine||/fetch|network|load failed|offline/i.test(m);cloudSet(off?'offline':'err',off?'':m.slice(0,120))}
 
@@ -2999,10 +3047,12 @@ async function cloudSync(why='',depth=0){
     Cloud.lastCheck=Date.now();
     const p=cloudPayload(state),h=cloudHash(p);
     if(!meta){
-      /* Noch keine Zeile: den LOKALEN Stand hochladen */
-      const {data,error:e}=await T().insert({user_id:uid,data:p}).select('version,updated_at').single();
-      if(e){if(e.code==='23505')after='sync';else throw e}
-      else{cloudMark(data,h);toast('In der Cloud gesichert','cloud')}
+      /* Noch keine Zeile: den LOKALEN Stand hochladen (reine Demo-Daten nicht) */
+      if(!cloudSeedOnly(p)){
+        const {data,error:e}=await T().insert({user_id:uid,data:p}).select('version,updated_at').single();
+        if(e){if(e.code==='23505')after='sync';else throw e}
+        else{cloudMark(data,h,p);toast('In der Cloud gesichert','cloud')}
+      }
     }else if(cloudLinked()&&meta.version===state.syncMeta.ver&&meta.updated_at===state.syncedAt){
       /* Cloud unverändert seit dem letzten Sync */
       if(h!==state.syncMeta.hash)after='push';
@@ -3011,13 +3061,21 @@ async function cloudSync(why='',depth=0){
       if(e)throw e;
       if(isEmptyData(row.data)){
         /* Leere Cloud-Daten ersetzen nie die lokalen Daten */
-        if(isEmptyData(p))cloudMark(row,h);else after='force:'+row.version;
+        if(cloudSeedOnly(p))cloudMark(row,h,p);else after='force:'+row.version;
       }else{
         const cand=cloudBuild(row.data),ch=cloudHash(cloudPayload(cand));
-        if(ch===h)cloudMark(row,h);
+        const base=cloudLinked()?cloudBaseGet():{};
+        if(ch===h)cloudMark(row,h,p);
         else if(cloudLinked()&&h===state.syncMeta.hash)cloudApply(row,cand,false);   // nur die Cloud ist neuer
-        else if(!cloudLinked()&&isEmptyData(p))cloudApply(row,cand,true);           // Gerät ist leer
-        else{                                                                         // echter Konflikt
+        else if(!cloudLinked()&&cloudSeedOnly(p))cloudApply(row,cand,true);         // Gerät hat nur Demo-/keine Daten
+        else if(base&&(!cloudLinked()||cloudHash(base)===state.syncMeta.hash)){       // beide geändert → zusammenführen
+          const rp=cloudPayload(cand),m=merge3(base,p,rp);
+          if(!cloudLinked())cloudBackup(p,'local',state.syncedAt);
+          state=cloudBuild(m);state.syncedAt=row.updated_at;state.syncMeta={uid,ver:row.version,hash:ch};
+          Cloud.mem={syncedAt:state.syncedAt,syncMeta:state.syncMeta};cloudBaseSet(rp);cloudPersist();cloudRender();
+          if(cloudHash(cloudPayload(state))!==ch)after='push';
+        }
+        else{                                                                         // ohne Basis: fragen
           const c=await cloudAsk(cloudLinked()?'conflict':'first',row);
           if(c==='cloud')cloudApply(row,cloudBuild(row.data),true);
           else if(c==='local'){cloudBackup(row.data,'cloud',row.updated_at);after='force:'+row.version}
@@ -3046,7 +3104,7 @@ async function cloudPush(forceVer,depth=0){
   try{
     const {data,error}=await Cloud.sb.from('fleet_state').update({data:p}).eq('user_id',Cloud.user.id).eq('version',forceVer??state.syncMeta.ver).select('version,updated_at');
     if(error)throw error;
-    if(data&&data.length){cloudMark(data[0],h);cloudSet('ok')}else stale=true;   // inzwischen auf einem anderen Gerät geändert
+    if(data&&data.length){cloudMark(data[0],h,p);cloudSet('ok')}else stale=true;   // inzwischen auf einem anderen Gerät geändert
   }catch(e){cloudErr(e)}
   Cloud.busy=false;
   if(stale)return cloudSync('stale',depth+1);
@@ -3133,37 +3191,30 @@ async function cloudDelFlush(){
     localStorage.setItem(k,JSON.stringify(cur.filter(id=>!a.includes(id))));
   }catch(e){console.warn('Cloud-Löschen',e)}finally{Cloud.dBusy=false}}
 
-/* --- Anmeldung (Magic Link / Code aus der Mail) --- */
+/* --- Anmeldung: über den Zugangscode beim gemeinsamen Fleet-Konto --- */
 function cloudCleanHash(){const h=location.hash;if(h==='#'||/access_token=|refresh_token=|error_description=/.test(h))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
 function cloudAuth(ev,session){const u=session?.user||null,prev=Cloud.user?.id||null;
   if(u&&u.id===prev){Cloud.user=u;return}
   Cloud.user=u;Cloud.remote=null;Cloud.hold=false;Cloud.mRetry=0;Cloud.mBig=0;Cloud.skip=new Set();
   Cloud.mem=u&&state.syncMeta&&state.syncMeta.uid===u.id?{syncedAt:state.syncedAt,syncMeta:state.syncMeta}:null;
-  if(u){Cloud.sent='';cloudCleanHash();
-    if(Cloud.fromLink||ev==='SIGNED_IN'&&Cloud.booted){Cloud.fromLink=false;toast('Angemeldet','cloud')}
-    cloudSync('login')}
+  if(u){cloudCleanHash();if(typeof Pin!=='undefined')Pin.code='';cloudSync('login')}
   else{clearTimeout(Cloud.pushT);clearTimeout(Cloud.syncT);Cloud.mTotal=0;cloudSet('off')}
   csRender()}
-async function cloudSend(email){if(!Cloud.sb||!email)return;
-  const btn=Cloud.csEl&&$('[data-cs-send],[data-cs="resend"]',Cloud.csEl);if(btn)btn.disabled=true;
-  const options={shouldCreateUser:true};if(/^https?:$/.test(location.protocol))options.emailRedirectTo=location.origin+location.pathname;
-  try{const {error}=await Cloud.sb.auth.signInWithOtp({email,options});if(error)throw error;
-    Cloud.sent=email;Cloud.lastEmail=email;try{localStorage.setItem('fleet.cloud.email',email)}catch(e){}
-    csRender();haptic(10);toast('Magic Link gesendet','mail')}
-  catch(err){console.warn(err);const m=String(err?.message||err);
-    toast(/rate|seconds|too many|limit/i.test(m)?'Bitte kurz warten':/fetch|network/i.test(m)?'Keine Verbindung':'Senden fehlgeschlagen','x')}
-  finally{if(btn&&btn.isConnected)btn.disabled=false}}
-async function cloudVerify(){const inp=Cloud.csEl&&$('[data-cs-code]',Cloud.csEl);const code=(inp?.value||'').replace(/\D/g,'');
-  if(code.length<6){if(inp){inp.classList.add('shake');inp.focus();setTimeout(()=>inp.classList.remove('shake'),400)}return}
-  const btn=$('[data-cs="verify"]',Cloud.csEl);if(btn)btn.disabled=true;
-  try{const {error}=await Cloud.sb.auth.verifyOtp({email:Cloud.sent,token:code,type:'email'});if(error)throw error;Cloud.fromLink=true}
-  catch(err){console.warn(err);toast(/expired|invalid|token/i.test(String(err?.message))?'Code ungültig':'Anmeldung fehlgeschlagen','x')}
-  finally{if(btn&&btn.isConnected)btn.disabled=false}}
-async function cloudLogout(){if(!Cloud.user)return;
-  if(!await confirmDlg('Abmelden? Deine Daten bleiben auf diesem Gerät und in der Cloud erhalten.','Abmelden',false))return;
-  clearTimeout(Cloud.pushT);try{await Promise.race([cloudPush(),sleep(4000)])}catch(e){}
-  try{await Cloud.sb.auth.signOut({scope:'local'})}catch(e){console.warn(e)}
-  cloudAuth('SIGNED_OUT',null);toast('Abgemeldet','logout')}
+/* Gerät verbinden: Einmal-Token vom Entsperren nutzen oder mit dem eingegebenen Code ein neues holen */
+async function cloudTeam(){
+  if(Cloud.teamBusy||!Cloud.sb||Cloud.user||typeof Pin==='undefined'||!(Pin.th||Pin.code))return;
+  Cloud.teamBusy=true;csRender();
+  try{
+    for(let i=0;i<2;i++){
+      let th=Pin.th;Pin.th=null;
+      if(!th){const r=await pinServer(Pin.code);
+        if(r.st!=='ok'){if(r.st==='bad'){Pin.code='';try{localStorage.removeItem(PIN_VKEY)}catch(e){}}
+          cloudSet(r.st==='locked'?'locked':r.st==='offline'?'offline':'err',r.st==='bad'?'Code ungültig':'');break}
+        th=r.th}
+      const {error}=await Cloud.sb.auth.verifyOtp({token_hash:th,type:'email'});
+      if(!error)break;console.warn('Cloud-Anmeldung',error);if(!Pin.code)break}
+  }catch(e){cloudErr(e)}
+  finally{Cloud.teamBusy=false;csRender()}}
 
 /* --- Bereich „Cloud-Sync“ in den Einstellungen --- */
 function csText(){const s=Cloud.st;
@@ -3171,7 +3222,7 @@ function csText(){const s=Cloud.st;
   if(s==='offline')return'Offline – wird nachgeholt, sobald du online bist';
   if(s==='hold')return'Konflikt offen – tippe auf „Jetzt synchronisieren“';
   if(s==='err')return'Fehler: '+(Cloud.err||'unbekannt');
-  return Cloud.lastOk?'Synchronisiert · '+ntAgo(Cloud.lastOk):'Verbunden'}
+  return(Cloud.lastOk?'Synchronisiert · '+ntAgo(Cloud.lastOk):'Verbunden')+' · für alle mit dem Code'}
 function csMediaText(){
   if(Cloud.mTotal)return`Medien ${Cloud.mUp&&!Cloud.mDown?'hochladen':Cloud.mDown&&!Cloud.mUp?'laden':'abgleichen'} · ${Cloud.mDone}/${Cloud.mTotal}`;
   if(!Cloud.remote)return'Daten & Medien abgleichen';
@@ -3192,32 +3243,20 @@ function csRender(){const el=Cloud.csEl;if(!el||!el.isConnected)return;
   const bk=cloudBkGet();
   const bkRow=bk&&bk.data?`<button type="button" class="frow" data-cs="restore"><span class="ficon">${icon('history')}</span><div class="t"><b>Vorherige Version laden</b><span>${bk.from==='cloud'?'Cloud-Version':'Version dieses Geräts'} · gesichert ${esc(cloudWhen(bk.saved))}</span></div>${icon('chevR','chev')}</button>`:'';
   if(!Cloud.user&&!Cloud.sb){el.innerHTML=`<div class="frow" style="cursor:default"><span class="ficon">${icon('cloud')}</span><div class="t"><b>${Cloud.booted||Cloud.st==='na'?'Cloud gerade nicht erreichbar':'Cloud wird geladen …'}</b><span>Fleet läuft lokal weiter</span></div></div>`+bkRow;return}
-  if(!Cloud.user&&Cloud.sent){el.innerHTML=`<div class="cs-in">
-      <div class="cs-hd"><span class="ficon cs-ic">${icon('mail')}</span><div class="t"><b>Link ist unterwegs</b><span>an <b>${esc(Cloud.sent)}</b>. Tippe in der Mail auf den Link – oder gib hier den Code aus der Mail ein.</span></div></div>
-      <div class="cs-row"><input class="inp" data-cs-code inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code aus der Mail" aria-label="Code aus der Mail" enterkeyhint="done"><button type="button" class="btn btn-primary" data-cs="verify">Bestätigen</button></div>
-      <div class="cs-links"><button type="button" class="sec-a" data-cs="resend">Erneut senden</button><button type="button" class="sec-a" data-cs="other">Andere E-Mail</button></div></div>`+bkRow;return}
-  if(!Cloud.user){el.innerHTML=`<form class="cs-in" data-cs-form novalidate>
-      <div class="cs-hd"><span class="ficon cs-ic">${icon('cloud')}</span><div class="t"><b>Auf allen Geräten</b><span>Daten & Medien in der Cloud sichern. Ohne Anmeldung bleibt alles lokal.</span></div></div>
-      <input class="inp" type="email" data-cs-email placeholder="deine@email.de" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="E-Mail-Adresse" value="${esc(Cloud.lastEmail)}">
-      <button type="submit" class="btn btn-primary block" data-cs-send>${icon('mail')}Magic Link senden</button></form>`+bkRow;return}
-  el.innerHTML=`<div class="frow cs-me" style="cursor:default"><span class="ficon cs-ic on">${icon('cloud')}</span><div class="t"><b>Angemeldet als ${esc(Cloud.user.email||'')}</b><span data-cs-st></span></div></div>
+  if(!Cloud.user){const t=Cloud.teamBusy?'Wird verbunden …':Cloud.st==='locked'?'Zu viele Code-Versuche – bitte später erneut':
+      Cloud.st==='offline'||!navigator.onLine?'Offline – Fleet verbindet sich, sobald du online bist':'Tippen und Code eingeben, um alles zu sichern';
+    el.innerHTML=`<button type="button" class="frow" data-cs="connect"><span class="ficon cs-ic">${icon('cloud')}</span><div class="t"><b>Cloud nicht verbunden</b><span>${esc(t)}</span></div>${icon('chevR','chev')}</button>`+bkRow;return}
+  el.innerHTML=`<div class="frow cs-me" style="cursor:default"><span class="ficon cs-ic on">${icon('cloud')}</span><div class="t"><b>Alles wird automatisch gesichert</b><span data-cs-st></span></div></div>
     <button type="button" class="frow" data-cs="sync"><span class="ficon">${icon('refresh')}</span><div class="t"><b>Jetzt synchronisieren</b><span data-cs-m></span></div><i class="cs-bar" data-cs-bar><b></b></i></button>
-    ${bkRow}
-    <button type="button" class="frow" data-cs="logout"><span class="ficon">${icon('logout')}</span><div class="t"><b class="cs-red">Abmelden</b><span>Fleet läuft auf diesem Gerät lokal weiter</span></div></button>`;
+    ${bkRow}`;
   csStatus()}
 function csMount(s){const body=$('.sheet-body',s.el);if(!body)return;
-  body.insertAdjacentHTML('afterbegin','<div class="list-h">Cloud-Sync</div><div class="list cs" data-cs-root></div>');
+  body.insertAdjacentHTML('afterbegin','<div class="list-h">Cloud-Speicher</div><div class="list cs" data-cs-root></div>');
   const root=$('[data-cs-root]',body);Cloud.csEl=root;csRender();
-  root.addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('[data-cs-form]');if(!f)return;const inp=$('[data-cs-email]',f),v=(inp.value||'').trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){inp.classList.add('shake');inp.focus();setTimeout(()=>inp.classList.remove('shake'),400);return}cloudSend(v)});
-  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-cs-code]')){e.preventDefault();cloudVerify()}});
   root.addEventListener('click',async e=>{const b=e.target.closest('[data-cs]');if(!b)return;const k=b.dataset.cs;haptic(6);
-    if(k==='verify')cloudVerify();
-    if(k==='resend')cloudSend(Cloud.sent);
-    if(k==='other'){Cloud.sent='';csRender();setTimeout(()=>{const i=Cloud.csEl&&$('[data-cs-email]',Cloud.csEl);if(i){i.value='';i.focus()}},60)}
+    if(k==='connect'){if(Pin.code||Pin.th)cloudTeam();else pinRelock()}
     if(k==='sync'&&Cloud.user){Cloud.mRetry=0;Cloud.skip=new Set();Cloud.mBig=0;await cloudSync('manual');await cloudMedia(true)}
-    if(k==='restore')cloudRestore();
-    if(k==='logout')cloudLogout()});
+    if(k==='restore')cloudRestore()});
   const prev=s.onClose;s.onClose=()=>{Cloud.csEl=null;prev&&prev()}}
 
 /* --- In bestehende Funktionen einklinken --- */
@@ -3233,25 +3272,25 @@ function csMount(s){const body=$('.sheet-body',s.el);if(!body)return;
   if(Cloud.sb&&isTT(su)&&!ttIdFrom(su)){try{const {data,error}=await Cloud.sb.functions.invoke('resolve-tiktok',{body:{url:su}});
     const id=!error&&data&&/^\d{8,}$/.test(String(data.id||''))?String(data.id):null;if(id){TTC[su]=id;return id}}catch(e){console.warn('resolve-tiktok',e)}}
   if(err)throw err;return null}}
-{const _init=init;init=async function(){try{await _init()}finally{cloudBoot()}}}
+{const _init=init;init=async function(){try{await _init()}finally{if(CLOUD_FRESH)cloudSeedMark();cloudBoot()}}}
 
 /* --- Start --- */
 async function cloudBoot(){
   if(Cloud.booting)return;Cloud.booting=true;
-  try{Cloud.lastEmail=localStorage.getItem('fleet.cloud.email')||''}catch(e){}
   if(!Cloud.dcl&&document.readyState!=='complete')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
   if(!window.supabase?.createClient){Cloud.booting=false;cloudSet('na');csRender();return}
-  const h=location.hash;Cloud.fromLink=/access_token=/.test(h);
+  const h=location.hash;
   if(/error_description=/.test(h)){const p=new URLSearchParams(h.slice(1));toast(p.get('error_code')==='otp_expired'?'Link abgelaufen':'Anmeldung fehlgeschlagen','x');cloudCleanHash()}
   try{Cloud.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:'fleet.sb.auth'}})}
   catch(e){console.warn(e);Cloud.booting=false;cloudSet('na');return}
   Cloud.sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>cloudAuth(ev,s),0));
-  try{await Cloud.sb.auth.getSession()}catch(e){console.warn(e)}
+  let has=false;try{const {data}=await Cloud.sb.auth.getSession();has=!!data?.session}catch(e){console.warn(e)}
   Cloud.booted=true;csRender();
+  if(!has)cloudTeam();
   document.addEventListener('visibilitychange',()=>{if(!Cloud.user)return;
     if(document.visibilityState==='hidden'){if(Cloud.pushT){clearTimeout(Cloud.pushT);Cloud.pushT=0;cloudPush()}}
     else if(Date.now()-Cloud.lastCheck>15000)cloudSync('focus')});
-  addEventListener('online',()=>{if(Cloud.user)cloudSync('online')});
+  addEventListener('online',()=>{if(Cloud.user)cloudSync('online');else cloudTeam()});
   setInterval(()=>{if(Cloud.user&&document.visibilityState==='visible'&&!Cloud.busy&&Date.now()-Cloud.lastCheck>55000)cloudSync('poll')},30000);
 }
 /* Supabase-Skript offline nicht geladen? Sobald wieder online, erneut versuchen */
@@ -3259,41 +3298,64 @@ addEventListener('online',()=>{if(Cloud.sb||window.supabase)return;const src=doc
   const s=document.createElement('script');s.src=src;s.onload=()=>{Cloud.booting=false;cloudBoot()};document.head.appendChild(s)});
 
 /* ---------------- Code-Sperre beim Start ----------------
-   Bei jedem App-Start muss der Zugangscode eingegeben werden (gilt dann bis die App geschlossen wird).
-   Der Code steht nicht im Klartext in der Datei, nur sein Prüfwert. */
-const PIN_HASH='11e321f9343f517c',PIN_LEN=6,PIN_KEY='fleet.pin.ok';
-const Pin={el:null,v:'',busy:false};
-const pinHash=c=>cHash('fleet-pin:'+c);
-function pinOk(){try{return sessionStorage.getItem(PIN_KEY)===PIN_HASH}catch(e){return false}}
+   Der Code wird auf dem Server geprüft (er steht nicht in dieser Datei). Richtiger Code = dieses Gerät ist mit dem
+   gemeinsamen Fleet-Speicher in der Cloud verbunden, alles wird automatisch gesichert.
+   Danach kann dieses Gerät auch offline entsperren (lokaler Prüfwert mit Zufallswert). */
+const PIN_LEN=6,PIN_KEY='fleet.pin.ok',PIN_VKEY='fleet.pin.v';
+const Pin={el:null,v:'',busy:false,code:'',th:null,force:false};
+function pinOk(){try{return sessionStorage.getItem(PIN_KEY)==='1'}catch(e){return false}}
+function pinVer(){try{const v=JSON.parse(localStorage.getItem(PIN_VKEY));return v&&v.s&&v.h?v:null}catch(e){return null}}
+function pinVerSet(code){try{const s=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+  localStorage.setItem(PIN_VKEY,JSON.stringify({s,h:cHash(s+':'+code)}))}catch(e){}}
+/* Code auf dem Server prüfen → Einmal-Token für das gemeinsame Konto */
+async function pinServer(code){
+  try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+    const r=await fetch(SB_URL+'/functions/v1/fleet-unlock',{method:'POST',signal:ctl.signal,
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+SB_KEY,apikey:SB_KEY},body:JSON.stringify({code})});
+    clearTimeout(t);const d=await r.json().catch(()=>({}));
+    if(d.ok&&d.token_hash)return{st:'ok',th:d.token_hash};
+    return{st:d.error==='locked'?'locked':d.error==='bad'?'bad':'err'}}
+  catch(e){return{st:'offline'}}}
 function pinDraw(){if(Pin.el)$$('.plk-dots i',Pin.el).forEach((d,i)=>d.classList.toggle('on',i<Pin.v.length))}
-function pinUnlock(){try{sessionStorage.setItem(PIN_KEY,PIN_HASH)}catch(e){}
+function pinMsg(t,err){const s=Pin.el&&$('.plk-s',Pin.el);if(!s)return;s.textContent=t;s.classList.toggle('err',!!err)}
+function pinWrong(msg){haptic([20,40,20]);const d=$('.plk-dots',Pin.el);d.classList.remove('err','busy');void d.offsetWidth;d.classList.add('err');
+  pinMsg(msg,true);setTimeout(()=>{Pin.v='';pinDraw()},300)}
+function pinUnlock(){try{sessionStorage.setItem(PIN_KEY,'1')}catch(e){}Pin.force=false;
   document.removeEventListener('keydown',pinKey,true);document.documentElement.classList.add('plk-ok');
-  const el=Pin.el;Pin.el=null;if(el){el.classList.add('out');setTimeout(()=>el.remove(),500)}}
+  const el=Pin.el;Pin.el=null;if(el){el.classList.add('out');setTimeout(()=>el.remove(),500)}
+  if(typeof cloudTeam==='function'&&Cloud.booted)cloudTeam()}
 function pinPress(k){if(!Pin.el||Pin.busy)return;
+  if(k==='cancel'){if(Pin.force)pinUnlock();return}
   if(k==='del'){Pin.v=Pin.v.slice(0,-1);pinDraw();return}
   if(!/^\d$/.test(k)||Pin.v.length>=PIN_LEN)return;
   Pin.v+=k;haptic(6);pinDraw();
   if(Pin.v.length<PIN_LEN)return;
-  Pin.busy=true;
-  setTimeout(()=>{
-    if(pinHash(Pin.v)===PIN_HASH){haptic(10);pinUnlock()}
-    else{haptic([20,40,20]);const d=$('.plk-dots',Pin.el),s=$('.plk-s',Pin.el);d.classList.remove('err');void d.offsetWidth;d.classList.add('err');
-      s.textContent='Falscher Code';s.classList.add('err');setTimeout(()=>{Pin.v='';pinDraw()},300)}
-    Pin.busy=false},140)}
+  Pin.busy=true;const code=Pin.v,v=pinVer();
+  if(v&&!Pin.force){/* schon einmal online bestätigt → sofort, auch offline */
+    setTimeout(()=>{if(cHash(v.s+':'+code)===v.h){Pin.code=code;haptic(10);pinUnlock()}else pinWrong('Falscher Code');Pin.busy=false},140);return}
+  pinMsg('Prüfe …');$('.plk-dots',Pin.el).classList.add('busy');
+  pinServer(code).then(r=>{
+    if(!Pin.el){Pin.busy=false;return}
+    if(r.st==='ok'){pinVerSet(code);Pin.code=code;Pin.th=r.th;haptic(10);pinUnlock()}
+    else pinWrong(r.st==='bad'?'Falscher Code':r.st==='locked'?'Zu viele Versuche – bitte später erneut':
+      r.st==='offline'?'Keine Verbindung – zum ersten Entsperren wird Internet gebraucht':'Gerade nicht möglich – bitte erneut versuchen');
+    Pin.busy=false})}
 function pinKey(e){if(!Pin.el)return;
   if(/^\d$/.test(e.key)){e.preventDefault();e.stopPropagation();pinPress(e.key);const b=$(`[data-k="${e.key}"]`,Pin.el);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),120)}}
   else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();e.stopPropagation();pinPress('del')}
+  else if(e.key==='Escape'&&Pin.force){e.preventDefault();pinPress('cancel')}
   else if(e.key!=='Tab')e.stopPropagation()}
 function pinLock(){
   const el=document.createElement('div');el.className='plk';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Fleet entsperren');
-  el.innerHTML=`<div class="plk-head"><div class="plk-logo">${icon('layers')}</div><div class="plk-t">Fleet</div><div class="plk-s">Code eingeben</div></div>
+  el.innerHTML=`<div class="plk-head"><div class="plk-logo">${icon('layers')}</div><div class="plk-t">Fleet</div><div class="plk-s">${Pin.force?'Code eingeben, um die Cloud zu verbinden':'Code eingeben'}</div></div>
     <div class="plk-dots" aria-hidden="true">${'<i></i>'.repeat(PIN_LEN)}</div>
-    <div class="plk-pad">${['1','2','3','4','5','6','7','8','9','','0','del'].map(k=>k===''?'<span></span>':k==='del'?`<button type="button" class="plk-x" data-k="del" aria-label="Löschen">${icon('chevL')}</button>`:`<button type="button" data-k="${k}">${k}</button>`).join('')}</div>`;
+    <div class="plk-pad">${['1','2','3','4','5','6','7','8','9',Pin.force?'cancel':'','0','del'].map(k=>k===''?'<span></span>':k==='cancel'?'<button type="button" class="plk-c" data-k="cancel">Abbrechen</button>':k==='del'?`<button type="button" class="plk-x" data-k="del" aria-label="Löschen">${icon('chevL')}</button>`:`<button type="button" data-k="${k}">${k}</button>`).join('')}</div>`;
   el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pinPress(b.dataset.k)});
-  document.body.appendChild(el);Pin.el=el;document.addEventListener('keydown',pinKey,true);
+  document.body.appendChild(el);Pin.el=el;Pin.v='';Pin.busy=false;document.addEventListener('keydown',pinKey,true);
   if(isDesk())setTimeout(()=>{try{el.tabIndex=-1;el.focus({preventScroll:true})}catch(e){}},50)}
+/* Aus den Einstellungen: Code erneut eingeben, um die Cloud zu verbinden */
+function pinRelock(){if(Pin.el)return;Pin.force=true;pinLock()}
 if(pinOk())document.documentElement.classList.add('plk-ok');else pinLock();
-
 /* ---------------- iPhone-Statusleiste passend zu Hell/Dunkel ---------------- */
 {const _atm=applyThemeMeta;applyThemeMeta=function(){_atm();const m=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(m)m.setAttribute('content',isLight()?'default':'black-translucent')}}
 
