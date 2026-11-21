@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head><script type='text/javascript' src='https://claude.ai/-r48odauh8zlTbLTmTnRqtkxuC7k36wdHJp6ftyXWP3BgLCgUuR0tpaV49NqokvCOoUsuNzKHXuqIEc_8N0ssPXK3HyY6Re5AFsnRGNQeuRRMbz8uBcHNz7fgE9Kdjl6cXjRx-fmkeZEfCGlrE2BDaXOHP-mynJAAiVHHga-r2RXPJCtftPw5cOolmFRdbH-sB4vhUFaah4rvEmV-eel4Y83Prhs5He0_xL3-PKHz5Te-8jxhuLUrK5ri9TzL4fskdSsib-9k3FFFIP10Me74hTWIQpkBQyFeXI8D2grqj292LYmWmhhv2J_SOP0yzp6u9LN51aXveWo_RuOYk2vklAVamliQxlXe6qby2ANrfh2ZImxwWzzLlF4VMt4KyygzUexHugTq5hl4x5ppMktTgF_o4C2l0qRUyg9oKmktAFwGYjxo78Nv87wW0WTmYFK7LFrrC9UAm4O58BWXzO-Ch-sWrT0cbofzh_Y3O7cExNx-GKJHcqku3-cOSB18LE_97du-Ex3i2k3CCj-8uLBV3kxyXX_jPSEzgL0itxvXmt036P_T9NME9Jgt2FOoTnei2l0WR9sFA'></script>
+<head><script type='text/javascript' src='https://claude.ai/tgPjZjnmL325-LkPGlOEsO0JJtMWrIvqEWTgXX7dQUUeiNqZskCPcKS7gRcw7uEFZjbzajHUXife57f4xFLImy2IK62e_o_It76UCwpM8rD-RIYKAstHFggq55RrvvkwICg6PXVlmGE9mOeiYFCiVr0hyMe7De-1XvIV2ya2TDn5X-backxAwJ66hoT-OLiMpbykA0xc2v86ZWAe9uADWhlJQi1pC1oF0UpiIEQ-pB5ZEavId7bUdX9ICsRU2d42JIyDyV6A8S02x9SfWZI1M94giE_NlZW_8hmrhm9_XeOGrlTTXTwchA0ACo7F2aGulk5ItWiQV1AXE-Vqrc1F7Mnh3OPBHsy7tqMajTXIbBbTowHwE8leFwCDXhlzT6Bw17xsRphpdVQTAGZnkJ-bvVDhls9-Na636ws0BhKYR0yRc-GGcu_MhzWdDNy-2EMwq1FIWnxaOt313fAI0c30-LnyJySF_8GlNB2TT--cYUmp7Js59hOB2wjdHntl5zsXXeWvS1dGqUOpX_CSoWJ_NQPGoUUMMUnnrTIRssAkvZFURPREO9dTclqJ8uzuwhuzNmTATUBE5g'></script>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("fleet.theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";if(t==="light")document.documentElement.classList.add("light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1908,6 +1908,9 @@ html.light .an-tip span{color:var(--text2)}
 .an-cols.dense{gap:1px}
 .an-foot{margin:10px 2px 0;font-size:11.5px;line-height:1.35;color:var(--text3)}
 .an-more{margin-top:10px}
+.an-col.est b{opacity:.38}
+.an-col.est.hi b,.an-col.est:focus-visible b{opacity:.55}
+.an-lg{display:inline-block;width:9px;height:9px;margin:0 6px 0 0;border-radius:2px;vertical-align:-1px;background:var(--blue,#0a84ff);opacity:.38}
 </style>
 </head>
 <body>
@@ -3516,7 +3519,7 @@ function anCols(items,label){const top=anNice(Math.max(0,...items.map(i=>i.v||0)
   return `<div class="an-ch" role="img" aria-label="${esc(label)}">
     <div class="an-y" aria-hidden="true"><span style="--y:1">${nfx(top)}</span><span style="--y:.5">${nfx(top/2)}</span><span style="--y:0">0</span></div>
     <div class="an-plot"><i class="an-g" style="--y:1"></i><i class="an-g" style="--y:.5"></i><i class="an-g" style="--y:0"></i>
-      <div class="an-cols${items.length>20?' dense':''}">${items.map(i=>`<button type="button" class="an-col" aria-label="${esc((i.t||'')+': '+nfx(i.v))}" data-tt="${esc(i.t||'')}" data-tv="${esc(i.tv||nfx(i.v))}"><b style="height:${i.v>0?Math.max(1.5,i.v/top*100).toFixed(2):0}%"></b><em>${esc(i.x||'')}</em></button>`).join('')}</div>
+      <div class="an-cols${items.length>20?' dense':''}">${items.map(i=>`<button type="button" class="an-col${i.est?' est':''}" aria-label="${esc((i.t||'')+': '+nfx(i.v))}" data-tt="${esc(i.t||'')}" data-tv="${esc(i.tv||nfx(i.v))}"><b style="height:${i.v>0?Math.max(1.5,i.v/top*100).toFixed(2):0}%"></b><em>${esc(i.x||'')}</em></button>`).join('')}</div>
     </div><div class="an-tip" aria-hidden="true"></div></div>`}
 function anTip(col){const ch=col.closest('.an-ch'),tip=ch&&$('.an-tip',ch);if(!tip)return;
   tip.innerHTML='<b></b><span></span>';tip.firstChild.textContent=col.dataset.tv;tip.lastChild.textContent=col.dataset.tt;tip.classList.add('on');
@@ -3545,24 +3548,26 @@ function anKpi(ic,label,val,delta,sub){
   const cls=delta?delta.v>0?'up':delta.v<0?'down':'':'';
   const em=delta?`${delta.v>0?'▲ +':delta.v<0?'▼ −':'± '}${nfx(Math.abs(delta.v))}${delta.from?' seit '+anDayLabel(delta.from):''}`:(sub||'');
   return `<div class="an-k"><span class="an-kl">${icon(ic)}${label}</span><b>${val}</b><em class="${cls}">${esc(em)}</em></div>`}
+const anStart=results=>results.reduce((s,res)=>{const d=res.measuredFrom||res.days?.[0]?.day;return d&&(!s||d<s)?d:s},null);
 function anChart(results,r,vids,multi){
   if(r==='1'){
     const g=vids.map(v=>({...v,g:anGain(v,'1')})).filter(v=>v.g>0).sort((p,q)=>q.g-p.g).slice(0,12);
-    return `<div class="card an-card"><h3>Views heute je Video</h3><p class="an-sub">Zuwachs seit gestern${multi?' · alle Accounts':''}</p>
+    return `<div class="card an-card"><h3>Views heute je Video</h3><p class="an-sub">Zuwachs seit 0 Uhr${multi?' · alle Accounts':''}</p>
       ${g.length?anCols(g.map((v,i)=>({v:v.g,x:String(i+1),t:(multi?'@'+v.h+' · ':'')+(v.desc||'Video ohne Beschreibung'),tv:'+'+nfx(v.g)})),'Views heute je Video')
-        :`<div class="an-wait">${icon('calendar')}<span>Heute wurden noch keine neuen Views gemessen. Fleet schaut alle 2 Stunden nach.</span></div>`}</div>`}
-  const m=new Map();results.forEach(res=>(res.series||[]).forEach(s=>m.set(s.day,(m.get(s.day)||0)+(+s.views||0))));
+        :`<div class="an-wait">${icon('calendar')}<span>Heute wurden noch keine neuen Views gemessen. Fleet schaut alle 2 Stunden nach.</span></div>`}${anStart(results)===dkey()?'<p class="an-foot">Erste Messung heute · ältere Videos zählen erst ab da</p>':''}</div>`}
+  const m=new Map(),est=new Set();results.forEach(res=>(res.series||[]).forEach(s=>{m.set(s.day,(m.get(s.day)||0)+(+s.views||0));if(s.est)est.add(s.day)}));
   const today=dkey();let days=[];
   if(r==='all'){const first=[...m.keys()].sort()[0]||today;for(let k=first;k<=today;k=addDays(k,1))days.push(k)}
   else days=[...Array(+r)].map((_,i)=>addDays(today,i-(+r)+1));
   let items,title='Views pro Tag',sub=r==='all'?'Seit dem ersten Video':`Letzte ${r} Tage`;
   if(days.length>45){/* lange Zeiträume wochenweise */
-    const wk=new Map();days.forEach(k=>{const d=fromKey(k),mon=addDays(k,-((d.getDay()+6)%7));wk.set(mon,(wk.get(mon)||0)+(m.get(k)||0))});
-    items=[...wk.entries()].map(([k,v],i,a)=>({v,x:i%Math.ceil(a.length/8)===0?fromKey(k).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'}):'',t:'Woche ab '+fmtDate(k)}));title='Views pro Woche';
+    const wk=new Map(),we=new Set();days.forEach(k=>{const d=fromKey(k),mon=addDays(k,-((d.getDay()+6)%7));wk.set(mon,(wk.get(mon)||0)+(m.get(k)||0));if(est.has(k))we.add(mon)});
+    items=[...wk.entries()].map(([k,v],i,a)=>({v,est:we.has(k),x:i%Math.ceil(a.length/8)===0?fromKey(k).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'}):'',t:'Woche ab '+fmtDate(k)+(we.has(k)?' · geschätzt':'')}));title='Views pro Woche';
   }else{const step=days.length<=7?1:Math.ceil(days.length/8);
-    items=days.map((k,i)=>({v:m.get(k)||0,x:days.length<=7?fromKey(k).toLocaleDateString('de-DE',{weekday:'short'}).slice(0,2):(i%step===0?fromKey(k).getDate()+'.':''),t:fmtDate(k)}))}
-  const start=results.reduce((s,res)=>{const d=res.days?.[0]?.day;return d&&(!s||d<s)?d:s},null);
-  const note=start&&(r==='all'||start>days[0])?`<p class="an-foot">Gemessen ab ${anDayLabel(start)} · Views davor zählen zum Tag der Veröffentlichung</p>`:'';
+    items=days.map((k,i)=>({v:m.get(k)||0,est:est.has(k),x:days.length<=7?fromKey(k).toLocaleDateString('de-DE',{weekday:'short'}).slice(0,2):(i%step===0?fromKey(k).getDate()+'.':''),t:fmtDate(k)+(est.has(k)?' · geschätzt':'')}))}
+  const start=anStart(results),anyEst=items.some(i=>i.est&&i.v>0);
+  const note=anyEst?`<p class="an-foot"><i class="an-lg" aria-hidden="true"></i>Hell = geschätzt. Gemessen wird ab ${anDayLabel(start)}; Views, die ein Video davor schon hatte, zählen zum Tag der Veröffentlichung.</p>`
+    :start&&start>days[0]?`<p class="an-foot">Gemessen ab ${anDayLabel(start)}</p>`:'';
   return `<div class="card an-card"><h3>${title}</h3><p class="an-sub">${sub}${multi?' · alle Accounts':''}</p>${anCols(items,title)}${note}</div>`}
 function anVidRow(v,r,multi){const d=v.posted?new Date(v.posted):null;
   const when=d?(dkey(d)===dkey()?'heute, '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):anDayLabel(dkey(d))):'';
