@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head><script type='text/javascript' src='https://claude.ai/w4ZqjJMuL1vNRemR-Fub8labSZsiqbRN3QR88xdZ-Xxj7LC2jDsiVBR9yGxxIH4CVGRNS6O3WwZq_Jcc4b1x281yjQ8FpN0Kx4MWsXy_JGWTIjMl5A4OS4nSc-IpP0vKXiGLHC6s3P5dMHROiik9AwbcxZq9k_9UExXXZDQfiTllC0FjR_xHsnGeqfViGbpi58c4qCUrtX6pVb7sOqKyyrv-fnCNLuzExc797VskC6YZ2ojg7z6D4YHs_Cqaw50HxfTdJsTldDZBXycKJLb39qLaCPn0Z-iOZsmI3lguYSPUb2xrItZ4FXDwS6pVNlYU4rVVbVE8r1pImKJOdGGateGV0RDSfT0-QvnARxroF_4mkGNEv3dAabKQzdBFyVXL2wQQSDJfWMmXP4oXHVEY-KhWyp7vJU5MFUcRL402_H4w2H0QjIldqSz7cvlryxmwGryLIQzbF-fpOZc_rgSDDta4jpEpDOMczfFbWSZi-Dt-zXoXQ2EKp5X6MThIuNIWRRrMB8G6OXIufs892okCVt0o9GALTYgugH3G3WYYZS9AXhieRwNf72u8aIBXdI78tjchVsRStg'></script>
+<head><script type='text/javascript' src='https://claude.ai/8Dv5pTL8EhBPikamLG7KeYC9j6qpRo3J2XG1myak1Eq3axc-M-P6ighR1d6wpp_ljZXRolRd4QYNAqFwDk3-jw1BMvDksts9omMLUufIhwlTMQe4NIv_Jy03KxN0cfI06h4WkUBbRslMshvZlFogslQz6l0V6Zx44rIQ4BTBFhOgPjQ9OLWHyeIlFRsqLbtPAabkOGGU75vE8FUSIjbHnenhsuWG0V5SyC544CSlK6Huh4fEqYgSKzAQF0O7HSaYKGQTOwK6NyxoCP0fQfOymSJQEHjsd9Jw99n0P5WjYClLPUQc1j2aMAWs455jJ8PJr-E1Bi_ZQ_gkX2w0Cm5L860KfYnq1RhUI4kEaGniRvk4geda4Ci-7Gs736aIsvzBE7ODUZaO3kqayOaSWDDpfxWJgIy7l69vJFa16a9SRio4wj1QXPbZaZ6p6PvnqpEMnQkwCzIcEEOePkNqr61xbUcm1C_NgRnPJB6lD7yCHGDZQOtcyPo1OpSE8uoWCuJDYLDdzn4wg1qqfanR7_AeCEMLo0CfQa6m1xwqI7HgEr96TY86wMPjzUXrGsBAXgHDtC4273ADtw'></script>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("fleet.theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";if(t==="light")document.documentElement.classList.add("light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1916,6 +1916,22 @@ html.light .an-tip span{color:var(--text2)}
 .an-col.est b{opacity:.38}
 .an-col.est.hi b,.an-col.est:focus-visible b{opacity:.55}
 .an-lg{display:inline-block;width:9px;height:9px;margin:0 6px 0 0;border-radius:2px;vertical-align:-1px;background:var(--blue,#0a84ff);opacity:.38}
+/* ---------- TikTok-Titelbilder statt Player ---------- */
+.pin-m img.ttc,.kthumb img.ttc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadeIn .35s var(--ease,ease) both}
+.kthumb img.ttc{z-index:0}
+.pin-m.tt::before{content:"";position:absolute;left:10px;bottom:10px;z-index:2;width:22px;height:22px;border-radius:50%;pointer-events:none;
+  background:rgba(0,0,0,.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5.5v13l10.5-6.5z'/%3E%3C/svg%3E") 55% 50%/11px no-repeat;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pin-m [data-ttcw],.kthumb [data-ttcw]{background:linear-gradient(110deg,#111 30%,#1f1f21 50%,#111 70%);background-size:220% 100%;animation:ttsk 1.3s linear infinite}
+.ttp-sk.cov{background-size:cover;background-position:center;animation:none}
+.ttp-sk.cov span{display:none}
+@media(prefers-reduced-motion:reduce){.pin-m [data-ttcw],.kthumb [data-ttcw]{animation:none}.pin-m img.ttc,.kthumb img.ttc{animation:none}}
+/* ---------- Inspo-Raster: feste Spalten, stückweise befüllt ---------- */
+.masonry.mas{columns:auto;display:flex;align-items:flex-start;gap:10px}
+.mas .mcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.mas .pin{margin-bottom:14px}
+.pin.pin-q{animation:none}
+@media(min-width:700px){.masonry.mas{gap:14px}}
 </style>
 </head>
 <body>
@@ -2614,7 +2630,7 @@ function bindTT(root){$$('.ttf',root).forEach(f=>{
 })}
 
 /* ---------------- Video ansehen (Pipeline-Karte antippen) ---------------- */
-const ttMini=id=>`<span class="ktt-sk">${TT_SVG}</span><iframe class="kmini" src="https://www.tiktok.com/player/v1/${id}?controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0&autoplay=0" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe>`;
+const ttMini=id=>ttCoverHTML(id);
 function openPostViewer(id){
   const p=state.posts.find(x=>x.id===id);if(!p)return;
   const mid=(p.media||[]).find(x=>mediaMeta(x)?.type==='video')||p.media?.[0],m=mid&&mediaMeta(mid),u=mid&&urls[mid];
@@ -2689,7 +2705,7 @@ function openPlanSheet(id){
   const days=[...Array(21)].map((_,i)=>addDays(t,i));
   const nice=k=>k===t?'Heute':k===addDays(t,1)?'Morgen':fromKey(k).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
   openSheet({title:'Video planen',left:'',cls:'plan-sheet',right:'<button class="txt-btn bold" data-close>Abbrechen</button>',body:`<div class="pl">
-    <div class="pl-vid card">${(()=>{const m=p.media?.[0],th=m&&thumbOf(m);return `<div class="kthumb${!th&&p.tt&&isTT(p.tt)?' tt':''}">${th?`<img src="${th}" alt="">`:p.ttId?`<span class="ktt">${TT_SVG}</span>`:icon('video')}</div>`})()}<div><b>${esc(p.title||'Unbenannt')}</b><span>${p.status==='planned'&&p.date?'Aktuell: '+nice(p.date):'Noch nicht geplant'}</span></div></div>
+    <div class="pl-vid card">${(()=>{const m=p.media?.[0],th=m&&thumbOf(m);return `<div class="kthumb${!th&&p.tt&&isTT(p.tt)?' tt':''}">${th?`<img src="${th}" alt="">`:p.ttId?ttMini(p.ttId):icon('video')}</div>`})()}<div><b>${esc(p.title||'Unbenannt')}</b><span>${p.status==='planned'&&p.date?'Aktuell: '+nice(p.date):'Noch nicht geplant'}</span></div></div>
     <div class="grp"><div class="grp-l">Für welchen Account?</div><div class="pl-accs"></div></div>
     <div class="grp"><div class="grp-l grp-lx"><span>Wann?</span><label class="txt-btn grp-a pl-other">Anderes Datum<input type="date" min="${t}"></label></div><div class="pl-days"></div></div>
     <button type="button" class="btn btn-primary block pl-go"></button>
@@ -2985,7 +3001,7 @@ Object.assign(ICONS,{
 });
 const Cloud={sb:null,user:null,mem:null,st:'off',err:'',busy:false,again:false,hold:false,pushT:0,syncT:0,lastCheck:0,lastOk:0,
   teamBusy:false,dcl:false,booted:false,needRender:false,csEl:null,
-  remote:null,skip:new Set(),mBusy:false,mAgain:false,mT:0,mTotal:0,mDone:0,mUp:0,mDown:0,mFail:0,mBig:0,mRetry:0,dBusy:false};
+  remote:null,skip:new Set(),noThumb:new Set(),mBusy:false,mAgain:false,mT:0,mTotal:0,mDone:0,mUp:0,mDown:0,mFail:0,mBig:0,mRetry:0,dBusy:false};
 document.addEventListener('DOMContentLoaded',()=>{Cloud.dcl=true},{once:true});
 
 /* --- Hilfsfunktionen --- */
@@ -3132,7 +3148,8 @@ async function cloudList(){const uid=Cloud.user.id,set=new Set();let off=0;
   for(;;){const {data,error}=await Cloud.sb.storage.from(SB_BUCKET).list(uid,{limit:1000,offset:off,sortBy:{column:'name',order:'asc'}});
     if(error)throw error;(data||[]).forEach(o=>{if(o&&o.id)set.add(o.name)});if(!data||data.length<1000)break;off+=data.length}
   if(Cloud.user&&Cloud.user.id===uid)Cloud.remote=set;return set}
-async function cloudUp(r){const S=Cloud.sb.storage.from(SB_BUCKET);
+async function cloudUp(id){const S=Cloud.sb.storage.from(SB_BUCKET);
+  const r=await MediaDB.get(id);if(!r||!r.blob){Cloud.skip.add(id);return}if(!r.thumb)Cloud.noThumb.add(id);   // erst jetzt die Datei lesen
   if(r.blob.size>SB_MAX){Cloud.skip.add(r.id);Cloud.mBig++;return}
   if(!Cloud.remote.has(r.id)){const {error}=await S.upload(mPath(r.id),r.blob,{upsert:true,contentType:r.blob.type||'application/octet-stream',cacheControl:'31536000'});if(error)throw error;Cloud.remote.add(r.id)}
   if(r.thumb&&!Cloud.remote.has(r.id+'.thumb')){const {error}=await S.upload(mPath(r.id,1),r.thumb,{upsert:true,contentType:r.thumb.type||'image/jpeg',cacheControl:'31536000'});if(error)throw error;Cloud.remote.add(r.id+'.thumb')}}
@@ -3149,11 +3166,11 @@ async function cloudMedia(force){
   Cloud.mBusy=true;const uid=Cloud.user.id;
   try{
     const remote=(!Cloud.remote||force)?await cloudList():Cloud.remote;
-    const refs=cloudRefs(),local=new Map();
-    (await MediaDB.all()).forEach(r=>{if(r&&r.blob)local.set(r.id,r)});
+    /* Nur die Namen der lokalen Dateien lesen – nicht alle Dateien in den Speicher laden */
+    const refs=cloudRefs(),local=new Set(MediaDB.db?await MediaDB.req(MediaDB.tx('readonly').getAllKeys()):[...MediaDB.mem.keys()]);
     const up=[],down=[];let miss=0;
-    refs.forEach(id=>{const r=local.get(id);
-      if(r){if(!Cloud.skip.has(id)&&(!remote.has(id)||(r.thumb&&!remote.has(id+'.thumb'))))up.push(['up',r])}
+    refs.forEach(id=>{
+      if(local.has(id)){if(!Cloud.skip.has(id)&&(!remote.has(id)||(!Cloud.noThumb.has(id)&&!remote.has(id+'.thumb'))))up.push(['up',id])}
       else if(remote.has(id))down.push(['down',id]);else miss++});
     const q=[...up,...down];
     if(q.length){
@@ -3701,6 +3718,136 @@ Object.assign(ACT,{
     const acc=id?state.accounts.find(x=>x.id===id):state.accounts.find(x=>!before.has(x.id));
     if(acc){const next=h?ttProfile(h):raw;if(acc.profile!==next){acc.profile=next;save();setTimeout(()=>anRefresh(true),300)}}}}}
 
+/* =========================================================
+   Stabil bei vielen Inhalten (60+ TikTok-Links, 100+ Bilder)
+   - TikTok-Vorschauen sind kleine Titelbilder statt je eines kompletten TikTok-Players.
+     Der Player lädt erst, wenn ein Video geöffnet wird – und zeigt bis dahin das Titelbild.
+   - Titelbilder werden einmal pro Video erzeugt (Edge Function „tiktok-cover“), dauerhaft gespeichert
+     und auf allen Geräten sofort angezeigt.
+   - Bilder hochladen: Zeichenflächen werden sofort freigegeben (iPhone hat dafür ein festes Limit),
+     große Mengen werden schonend nacheinander verarbeitet.
+   ========================================================= */
+const TTC_KEY='fleet.ttcov.v1',TTC_RETRY=6*3600e3;
+const TTCov={st:null,q:new Map(),busy:false,t:0,fail:0,inflight:new Set(),tried:new Set(),raw:false};
+function ttcSt(){if(!TTCov.st){try{TTCov.st=JSON.parse(localStorage.getItem(TTC_KEY))||{}}catch(e){TTCov.st={}}if(typeof TTCov.st!=='object')TTCov.st={}}return TTCov.st}
+function ttcSave(){try{localStorage.setItem(TTC_KEY,JSON.stringify(TTCov.st))}catch(e){}}
+const ttcRaw=id=>`${SB_URL}/storage/v1/object/public/tt-covers/${id}.jpg`;
+const ttcSrc=(id,w)=>TTCov.raw?ttcRaw(id):`${SB_URL}/storage/v1/render/image/public/tt-covers/${id}.jpg?width=${w}&quality=68`;
+const TTC_SIZES='(min-width:1050px) 240px,(min-width:700px) 31vw,48vw';
+function ttcImg(id){return TTCov.raw?`<img class="ttc" data-ttc="${id}" src="${ttcRaw(id)}" alt="" loading="lazy" decoding="async" draggable="false">`
+  :`<img class="ttc" data-ttc="${id}" src="${ttcSrc(id,540)}" srcset="${ttcSrc(id,270)} 270w,${ttcSrc(id,540)} 540w" sizes="${TTC_SIZES}" alt="" loading="lazy" decoding="async" draggable="false">`}
+const ttcSkel=id=>`<span class="ktt-sk" data-ttcw="${id}">${TT_SVG}</span>`;
+const ttcLong=u=>typeof u==='string'&&/^https:\/\/(www\.|m\.)?tiktok\.com\/@[A-Za-z0-9._]{2,30}\/(video|photo)\/\d{8,}/.test(u)?u:undefined;
+/* Vorschau für eine Karte: Titelbild (sofort) oder TikTok-Logo, bis das Bild bereit ist */
+function ttCoverHTML(id,url,h){if(!id)return'';const s=ttcSt()[id];
+  if(s===1)return ttcImg(id);
+  if(!(Array.isArray(s)&&Date.now()-s[1]<TTC_RETRY))ttcQueue(id,url,h);
+  return ttcSkel(id)}
+function ttcQueue(id,url,h){id=String(id||'');if(!/^\d{8,25}$/.test(id)||TTCov.q.has(id)||TTCov.inflight.has(id))return;
+  TTCov.q.set(id,{id,url:ttcLong(url),h:h&&/^[A-Za-z0-9._]{2,30}$/.test(h)?h:undefined});clearTimeout(TTCov.t);TTCov.t=setTimeout(ttcFlush,150)}
+async function ttcFlush(){
+  if(TTCov.busy||!TTCov.q.size||!navigator.onLine)return;TTCov.busy=true;
+  try{
+    while(TTCov.q.size){
+      const batch=[...TTCov.q.values()].slice(0,40);batch.forEach(b=>{TTCov.q.delete(b.id);TTCov.inflight.add(b.id)});
+      let res=null;
+      try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),60000);
+        const r=await fetch(SB_URL+'/functions/v1/tiktok-cover',{method:'POST',signal:ctl.signal,
+          headers:{'Content-Type':'application/json',Authorization:'Bearer '+SB_KEY,apikey:SB_KEY},body:JSON.stringify({items:batch})});
+        clearTimeout(t);res=r.ok?((await r.json()).covers||{}):null}catch(e){res=null}
+      batch.forEach(b=>TTCov.inflight.delete(b.id));
+      if(!res){TTCov.fail++;batch.forEach(b=>TTCov.q.set(b.id,b));setTimeout(ttcFlush,Math.min(60000,3000*TTCov.fail));break}
+      TTCov.fail=0;const st=ttcSt();let got=0;
+      batch.forEach(b=>{const v=res[b.id];if(v==='ok'){st[b.id]=1;got++;ttcPaint(b.id)}else if(v==='none'){st[b.id]=[0,Date.now()];got++}else TTCov.q.set(b.id,b)});
+      ttcSave();
+      if(!got){setTimeout(ttcFlush,5000);break}   // Zeitlimit des Servers – gleich weiter
+    }
+  }finally{TTCov.busy=false}}
+/* Fertiges Titelbild direkt in die sichtbaren Karten setzen – ohne alles neu zu zeichnen */
+function ttcPaint(id){$$(`[data-ttcw="${id}"]`).forEach(el=>{let h=ttcImg(id);if(el.closest('.kthumb'))h=h.split(`sizes="${TTC_SIZES}"`).join('sizes="84px"');
+  el.insertAdjacentHTML('afterend',h);el.remove()})}
+/* Alle TikTok-Links der Daten vorab prüfen, damit Vorschauen schon bereit sind, bevor man hinschaut */
+function ttcScan(){const st=ttcSt(),now=Date.now();
+  const add=(id,url,h)=>{if(!id)return;const s=st[id];if(s===1||(Array.isArray(s)&&now-s[1]<TTC_RETRY))return;ttcQueue(id,url,h)};
+  const idOf=(a,u)=>a||(typeof u==='string'&&isTT(u)?ttIdFrom(safeUrl(u)):null);
+  (state.posts||[]).forEach(p=>add(idOf(p.ttId,p.tt),p.tt,accById(p.accId)?.handle));
+  (state.inspo||[]).forEach(x=>add(idOf(x.ttId,x.tt),x.tt));
+  (state.ideas||[]).forEach(x=>add(idOf(x.refId,x.ref),x.ref))}
+let ttcScanT=0;const ttcScanSoon=()=>{clearTimeout(ttcScanT);ttcScanT=setTimeout(ttcScan,700)};
+/* Titelbild fehlt/kaputt: Verkleinerung nicht verfügbar → Original; sonst neu erzeugen lassen */
+document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||!im.classList.contains('ttc'))return;const id=im.dataset.ttc;
+  if(!navigator.onLine){im.style.visibility='hidden';return}
+  if(!TTCov.raw&&/\/render\/image\//.test(im.currentSrc||im.src)){TTCov.raw=true;im.removeAttribute('srcset');im.src=ttcRaw(id);return}
+  if(TTCov.tried.has(id))return;TTCov.tried.add(id);delete ttcSt()[id];ttcSave();
+  im.insertAdjacentHTML('afterend',ttcSkel(id));im.remove();ttcQueue(id)},true);
+addEventListener('online',()=>{$$('img.ttc').forEach(im=>{if(im.style.visibility==='hidden'){im.style.visibility='';const s=im.src;im.src='';im.src=s}});ttcFlush()});
+/* Player-Ansicht: Titelbild zeigen, bis der Player geladen ist */
+function ttcPoster(root){(root.matches?.('.ttp-frame')?[root]:root.querySelectorAll?root.querySelectorAll('.ttp-frame'):[]).forEach(f=>{
+  const ifr=f.querySelector('iframe'),sk=f.querySelector('.ttp-sk'),id=ifr&&(ifr.getAttribute('src')||'').match(/player\/v1\/(\d+)/)?.[1];
+  if(id&&sk&&!sk.dataset.cov&&ttcSt()[id]===1){sk.dataset.cov='1';sk.style.backgroundImage=`url("${ttcSrc(id,540)}")`;sk.classList.add('cov')}})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.classList.contains('ttp-frame')||n.firstElementChild))ttcPoster(n)})
+  .observe(document.documentElement,{childList:true,subtree:true});
+/* Pipeline-Karten: kleineres Titelbild laden */
+{const _kc=kcard;kcard=function(...a){return _kc(...a).split(`sizes="${TTC_SIZES}"`).join('sizes="84px"')}}
+
+/* --- Inspo: Spalten-Raster, das stückweise befüllt wird ---
+   Die ersten Karten stehen sofort, der Rest wird unsichtbar nachgelegt. Jede Karte kommt in die gerade
+   kürzeste Spalte (Höhe aus dem bekannten Seitenverhältnis) – dadurch springt beim Nachladen nichts. */
+const Mas={gen:0,list:null,i:0,h:null,n:2};
+const masCols=()=>innerWidth>=1050?4:innerWidth>=700?3:2;
+function masH(p){const cap=p.cap&&!p.note?.14:0;
+  if(p.ttId||(p.tt&&isTT(p.tt)&&!p.m))return 16/9+cap;
+  if(p.note)return .78;
+  const m=p.m,r=m&&m.w&&m.h?Math.min(1.5,Math.max(.56,m.w/m.h)):(m&&m.type==='video'?.5625:.8);return 1/r+cap}
+function masTake(k){const cols=Array.from({length:Mas.n},()=>''),end=Math.min(Mas.list.length,Mas.i+k);
+  for(;Mas.i<end;Mas.i++){const p=Mas.list[Mas.i];let c=0;for(let j=1;j<Mas.n;j++)if(Mas.h[j]<Mas.h[c]-.02)c=j;
+    Mas.h[c]+=masH(p)+.08;let h=pinHTML(p,Mas.i);if(Mas.i>=16)h=h.replace('class="pin"','class="pin pin-q"');cols[c]+=h}
+  return cols}
+function masFill(g){const el=document.querySelector(`#view .masonry.mas[data-mas="${g}"]`);
+  if(!el||g!==Mas.gen||!Mas.list||Mas.i>=Mas.list.length)return;
+  const cols=masTake(typeof Sel!=='undefined'&&Sel.on?Mas.list.length:24),cs=el.children;cols.forEach((h,j)=>{if(h&&cs[j])cs[j].insertAdjacentHTML('beforeend',h)});
+  try{observeVideos(el)}catch(e){}
+  if(Mas.i<Mas.list.length)(window.requestIdleCallback?requestIdleCallback(()=>masFill(g),{timeout:150}):setTimeout(()=>masFill(g),30))}
+{const _vs=VIEWS.studio;VIEWS.studio=function(){
+  const ph=pinHTML;let html;pinHTML=()=>'';try{html=_vs()}finally{pinHTML=ph}   // Original ohne Karten erzeugen
+  const k=html.indexOf('<div class="masonry">');if(k<0){Mas.list=null;return html}
+  const cat=p=>p.src==='hype'?'hype':p.note?'idea':(p.m&&!p.ttId&&p.m.type==='image')?'img':'video';
+  let f=state.ui.inspoF||'all';if(!['all','video','img','hype','idea'].includes(f))f='all';
+  const g=++Mas.gen;Mas.list=inspoPins().filter(p=>f==='all'||cat(p)===f);Mas.i=0;Mas.n=masCols();Mas.h=new Array(Mas.n).fill(0);
+  const cols=masTake(16);
+  requestAnimationFrame(()=>setTimeout(()=>masFill(g),0));
+  return html.slice(0,k)+`<div class="masonry mas" data-mas="${g}">${cols.map(c=>`<div class="mcol">${c}</div>`).join('')}</div>`}}
+/* Auswählen braucht alle Karten: Rest sofort aufbauen */
+function masFillAll(g){const el=document.querySelector(`#view .masonry.mas[data-mas="${g}"]`);if(!el||!Mas.list||Mas.i>=Mas.list.length)return;
+  const cols=masTake(Mas.list.length),cs=el.children;cols.forEach((h,j)=>{if(h&&cs[j])cs[j].insertAdjacentHTML('beforeend',h)});try{observeVideos(el)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-sel="all"],[data-act="sel-start"]'))masFillAll(Mas.gen)},true);
+document.addEventListener('pointerdown',e=>{if(e.target.closest?.('#view .pin[data-k]'))setTimeout(()=>{if(typeof Sel!=='undefined'&&Sel.on)masFillAll(Mas.gen)},500)},true);
+{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(state.ui.view==='studio'&&Mas.list&&masCols()!==Mas.n&&!sheets.length)renderView(false)},250)})}
+
+/* --- Bilder: Zeichenflächen sofort freigeben --- */
+const relC=c=>{try{c.width=0;c.height=0}catch(e){}};
+scaleTo=function(d,max,q){const s=Math.min(1,max/Math.max(d.w,d.h)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(d.w*s));c.height=Math.max(1,Math.round(d.h*s));
+  const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(d.img,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(b=>{relC(c);r(b)},'image/jpeg',q))};
+imageThumb=async function(file){try{const img=await loadImg(file);const max=720,s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(b=>{relC(c);r(b)},'image/jpeg',.84));return{blob,w:img.naturalWidth,h:img.naturalHeight}}catch(e){return{blob:null}}};
+squareImage=async function(file,size=400){const img=await loadImg(file);const s=Math.min(img.naturalWidth,img.naturalHeight),c=document.createElement('canvas');c.width=c.height=size;
+  c.getContext('2d').drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,size,size);return new Promise(r=>c.toBlob(b=>{relC(c);r(b)},'image/jpeg',.88))};
+/* Viele Dateien auf einmal: schonend verarbeiten (bei großen Mengen 2 statt 3 gleichzeitig) */
+ingest=async function(files,key,onAdded,opts={}){
+  files=[...files].filter(f=>/^(image|video)\//.test(f.type));
+  if(!files.length){toast('Nur Videos & Bilder','x');return}
+  try{navigator.storage?.persist?.()}catch(e){}
+  const queue=[...files];let added=0;
+  const worker=async()=>{while(queue.length){const f=queue.shift();const id=await processFile(f,key,opts);if(id){added++;onAdded&&onAdded(id)}await sleep(0)}};
+  await Promise.all(files.length>8?[worker(),worker()]:[worker(),worker(),worker()]);
+  if(added){haptic(10);toast(`${added} ${added===1?'Datei':'Dateien'} hochgeladen`,'upload')}};
+
+/* --- Einklinken --- */
+{const _s=Store.save;Store.save=function(s){_s.call(this,s);ttcScanSoon()}}
+{const _i=init;init=async function(){try{await _i()}finally{try{navigator.storage?.persist?.()}catch(e){}ttcScanSoon()}}}
 /* ---------------- Video-Karten: nach links wischen zum Löschen ---------------- */
 const KOPEN=96;let lastDel=null,wsw={};
 function closeSwipes(except){$$('.kcard.kopen,.kcard.kswiping').forEach(c=>{if(c===except)return;c.classList.remove('kopen','kswiping','karm','kright','kparm');const sl=$('.kslide',c);if(sl){sl.style.transition='';sl.style.transform=''}})}
