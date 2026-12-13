@@ -1838,6 +1838,11 @@
 
 /* Das BF-Logo (weisses B) braucht immer einen dunklen Kreis -- auch im hellen Edit-Modus */
 .brand-avatar{background:#141414;border-color:#141414;}
+/* Affiliate-Logo: Das Original gibt auf dem Handy JEDEM Logo 6px Innenabstand.
+   Auf der weissen Kachel wird das bei dunklen Logos (z. B. schwarzes Quadrat)
+   zu einem weissen Rahmen. "cover"-Logos fuellen die Kachel daher randlos;
+   "contain"-Logos behalten ihren Weissraum. */
+.promo-icon-tile img:not(.fit-contain){padding:0;}
 
 </style>
 </head>
