@@ -993,150 +993,100 @@
   body.wishlist-view .style-banners{display:none;}
 
   /* ---------- Budget Finds ----------
-     Startseite: ein auffaelliger Banner zwischen Fits und Style-Bannern, der zur
-     Seite #budget fuehrt. Style-Seiten: eine kleine Version (.bm-*) ganz oben,
-     nur mit Budget-Produkten dieses Styles. Links Text, rechts ein Faecher aus
-     guenstigen Produkten mit Preis und ein "ab"-Sticker -- die Bilder kommen
-     nach, die Felder stehen von Anfang an da (nichts springt). */
+     Startseite: ein laenglicher Banner zwischen Fits und Style-Bannern, der
+     zur Seite #budget fuehrt. Style-Seiten: eine schmale Version (.bm-*) im
+     gleichen Look ganz oben, nur mit Budget-Produkten dieses Styles. Dort stehen Budget-Regler und Kategorie-Chips
+     ueber dem normalen Produktraster. Links Text, rechts ein kleiner Faecher
+     aus guenstigen Produkten mit Preis -- die Bilder kommen nach, die Felder
+     stehen von Anfang an da (nichts springt). */
   .budget-banner-wrap{max-width:640px;margin:30px auto 0;padding:0 20px;}
   /* Die Karte (Button) selbst ist kein Grid -- wie bei .sb-card steckt das
      Layout in einem inneren Element (Safari/Chrome behandeln Kinder eines
      Buttons sonst eigenwillig). */
-  .bb-card{position:relative;display:block;width:100%;margin:0;padding:0;overflow:hidden;cursor:pointer;isolation:isolate;
-    text-align:left;font:inherit;color:#ffffff;border:none;border-radius:26px;-webkit-tap-highlight-color:transparent;
-    background:radial-gradient(110% 95% at 100% 100%,rgba(255,90,78,.55) 0%,rgba(255,90,78,0) 58%),
-      radial-gradient(80% 90% at 0% 0%,rgba(109,141,255,.7) 0%,rgba(109,141,255,0) 62%),
-      linear-gradient(125deg,#2a3f9e 0%,#3b66f5 58%,#6d8dff 100%);
-    box-shadow:0 1px 2px rgba(20,22,26,.06),0 18px 36px -20px rgba(59,102,245,.9);
+  .bb-card{position:relative;display:block;width:100%;margin:0;padding:0;overflow:hidden;cursor:pointer;
+    text-align:left;font:inherit;color:#ffffff;border:none;border-radius:24px;-webkit-tap-highlight-color:transparent;
+    background:linear-gradient(118deg,#2a3f9e 0%,#3b66f5 55%,#6d8dff 100%);
+    box-shadow:0 1px 2px rgba(20,22,26,.06),0 14px 30px -18px rgba(59,102,245,.75);
     transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;}
-  /* feine Schraegstreifen links (Preisschild-Look), rechts ausgeblendet */
-  .bb-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 2px,rgba(255,255,255,0) 2px 13px);
-    -webkit-mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.35) 45%,transparent 75%);
-    mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.35) 45%,transparent 75%);}
-  /* Glanz, der ab und zu ueber die Karte laeuft */
-  .bb-card::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-50%;width:38%;z-index:3;pointer-events:none;
-    background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.26) 50%,rgba(255,255,255,0) 100%);
-    transform:skewX(-18deg);animation:bbShine 7s ease-in-out 1.5s infinite;}
-  @keyframes bbShine{0%,70%{transform:translateX(0) skewX(-18deg);}100%{transform:translateX(520%) skewX(-18deg);}}
-  .bb-card:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(20,22,26,.06),0 24px 40px -20px rgba(59,102,245,.95);}
+  .bb-card::before{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.24) 0%,rgba(255,255,255,0) 68%);pointer-events:none;}
+  .bb-card:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(20,22,26,.06),0 18px 34px -16px rgba(59,102,245,.85);}
   .bb-card:active{transform:translateY(0) scale(.99);}
   .bb-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
-  /* Handy: links Kicker + Titel, rechts der Bilder-Faecher mit Sticker;
-     darunter die Grenzen als Chips und ein weisser Knopf ueber die ganze Breite. */
-  .bb-inner{position:relative;z-index:1;display:grid;
-    grid-template-columns:minmax(0,1fr) 140px;
-    grid-template-areas:"k th" "t th" "ch ch" "c c";
-    column-gap:8px;padding:18px 18px 18px 20px;}
-  .bb-kicker{grid-area:k;justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;
-    border-radius:999px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);
-    color:#ffffff;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;}
-  .bb-kicker svg{display:block;flex:0 0 auto;}
-  .bb-title{grid-area:t;align-self:end;margin-top:10px;font-size:35px;font-weight:900;line-height:.96;letter-spacing:-.03em;color:#ffffff;}
-  .bb-t1,.bb-t2{display:block;white-space:nowrap;}
-  /* "Finds" mit Leuchtstift-Strich darunter */
-  .bb-t2{justify-self:start;}
-  .bb-t2 span{position:relative;display:inline-block;z-index:0;}
-  .bb-t2 span::after{content:"";position:absolute;left:-3px;right:-5px;bottom:.04em;height:.3em;z-index:-1;border-radius:6px;
-    background:#ff5a4e;transform:rotate(-2deg);opacity:.95;}
-  .bb-chips{grid-area:ch;display:flex;flex-wrap:wrap;gap:4px;margin-top:13px;}
-  .bb-chip{display:inline-flex;align-items:center;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.16);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#ffffff;font-size:10.5px;font-weight:600;line-height:1.2;white-space:nowrap;}
-  .bb-chip b{margin-left:.28em;font-weight:900;}
-  .bb-cta{grid-area:c;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;margin-top:13px;border-radius:999px;
-    background:#ffffff;color:#2a3f9e;font-size:14.5px;font-weight:800;letter-spacing:.01em;
-    box-shadow:0 10px 20px -12px rgba(20,22,26,.6);}
+  /* Handy: links Kicker + Titel, rechts der Bilder-Faecher; darunter der
+     Grenzen-Text ueber (fast) die ganze Breite und rechts ein Pfeil-Kreis. */
+  .bb-inner{position:relative;z-index:1;display:grid;align-items:center;
+    grid-template-columns:minmax(0,1fr) auto 32px;
+    grid-template-areas:"k th th" "t th th" "s s c";
+    column-gap:10px;padding:16px 16px 15px 20px;}
+  .bb-kicker{grid-area:k;justify-self:start;align-self:end;display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;
+    background:rgba(255,255,255,.2);color:#ffffff;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;}
+  .bb-title{grid-area:t;align-self:start;margin-top:6px;font-size:23px;font-weight:800;line-height:1.08;letter-spacing:-.01em;
+    color:#ffffff;white-space:nowrap;}
+  .bb-sub{grid-area:s;margin-top:9px;font-size:12px;font-weight:600;line-height:1.38;color:#ffffff;opacity:.9;}
+  .bb-cta{grid-area:c;justify-self:end;align-self:end;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);color:#ffffff;font-size:13px;font-weight:800;}
+  .bb-cta-t{display:none;}
   .bb-cta svg{display:block;flex:0 0 auto;transition:transform .2s ease;}
   .bb-card:hover .bb-cta svg{transform:translateX(3px);}
-  /* Faecher: drei Produkte schraeg uebereinander (Bildschirm: fuenf in einer Reihe) */
-  .bb-thumbs{grid-area:th;position:relative;align-self:center;justify-self:end;width:140px;height:118px;}
-  .bb-thumb{position:absolute;display:block;width:68px;height:68px;border-radius:16px;overflow:hidden;
-    background:rgba(255,255,255,.22);box-shadow:0 0 0 2.5px #ffffff,0 12px 22px -8px rgba(20,22,26,.6);
-    animation:bbFloat 4s ease-in-out infinite;}
+  .bb-thumbs{grid-area:th;justify-self:end;display:flex;align-items:center;padding:4px 2px 2px 0;}
+  .bb-thumb{position:relative;display:block;flex:0 0 auto;width:58px;height:58px;border-radius:14px;overflow:hidden;
+    background:rgba(255,255,255,.22);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 8px 18px -6px rgba(20,22,26,.45);}
   .bb-thumb.has-img{background:#ffffff;}
-  .bb-thumb:nth-child(1){left:0;top:44px;rotate:-10deg;animation-delay:-.4s;}
-  .bb-thumb:nth-child(2){left:36px;top:10px;rotate:2deg;z-index:2;animation-delay:-1.7s;}
-  .bb-thumb:nth-child(3){left:72px;top:48px;rotate:11deg;z-index:1;animation-delay:-3s;}
+  .bb-thumb + .bb-thumb{margin-left:-12px;}
+  .bb-thumb:nth-child(1){transform:rotate(-7deg) translateY(4px);}
+  .bb-thumb:nth-child(2){transform:translateY(-5px);z-index:1;}
+  .bb-thumb:nth-child(3){transform:rotate(7deg) translateY(4px);z-index:2;}
   .bb-thumb:nth-child(n+4){display:none;}
-  @keyframes bbFloat{0%,100%{translate:0 0;}50%{translate:0 -4px;}}
   .bb-thumb img{display:block;width:100%;height:100%;object-fit:cover;}
   .bb-price{position:absolute;left:4px;bottom:4px;max-width:calc(100% - 8px);padding:2px 6px;border-radius:999px;
     background:#14161a;color:#ffffff;font-size:10px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  /* "ab 0,93 €"-Sticker: roter Preis-Aufkleber, wackelt ab und zu */
-  .bb-sticker{position:absolute;z-index:4;top:-8px;right:-6px;width:62px;height:62px;border-radius:50%;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    background:#ff5a4e;color:#ffffff;rotate:12deg;
-    box-shadow:0 0 0 3px #ffffff,0 10px 18px -8px rgba(20,22,26,.6);animation:bbWiggle 6s ease-in-out 2.5s infinite;}
-  .bb-sticker::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.75);}
-  .bb-sticker small{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;}
-  .bb-sticker b{font-size:15px;font-weight:900;line-height:1.05;letter-spacing:-.02em;white-space:nowrap;}
-  .bb-sticker.is-long b{font-size:12.5px;}
-  @keyframes bbWiggleL{0%,84%,100%{scale:1;rotate:-12deg;}88%{scale:1.1;rotate:-2deg;}92%{scale:1.05;rotate:-18deg;}96%{scale:1.02;rotate:-9deg;}}
-  @keyframes bbWiggle{0%,84%,100%{scale:1;rotate:12deg;}88%{scale:1.1;rotate:2deg;}92%{scale:1.05;rotate:18deg;}96%{scale:1.02;rotate:9deg;}}
   @media (max-width:360px){
-    .bb-inner{padding-left:16px;grid-template-columns:minmax(0,1fr) 118px;}
-    .bb-title{font-size:30px;}
-    .bb-thumbs{width:118px;height:104px;}
-    .bb-thumb{width:58px;height:58px;border-radius:14px;}
-    .bb-thumb:nth-child(1){top:38px;}
-    .bb-thumb:nth-child(2){left:30px;top:10px;}
-    .bb-thumb:nth-child(3){left:60px;top:40px;}
-    .bb-sticker{width:54px;height:54px;}
-    .bb-sticker b{font-size:13px;}
+    .bb-inner{padding-left:16px;column-gap:8px;}
+    .bb-title{font-size:20px;}
+    .bb-thumb{width:48px;height:48px;border-radius:12px;}
+    .bb-thumb + .bb-thumb{margin-left:-14px;}
   }
-
-  /* Kleine Version auf den Style-Seiten (ganz oben, unter den Kategorien) */
+  /* Schmale Version auf den Style-Seiten (ganz oben, unter den Kategorien):
+     gleicher Look wie der grosse Banner -- Titel + Anzahl links, rechts der
+     kleine Faecher und der Pfeil-Kreis. */
   .budget-mini{margin:0 0 18px;}
   .budget-mini[hidden]{display:none;}
-  .bm-card{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:10px 12px 10px 10px;
-    border:none;border-radius:20px;overflow:hidden;isolation:isolate;cursor:pointer;text-align:left;font:inherit;color:#ffffff;
-    -webkit-tap-highlight-color:transparent;
-    background:radial-gradient(90% 160% at 100% 100%,rgba(255,90,78,.5) 0%,rgba(255,90,78,0) 62%),
-      linear-gradient(120deg,#2a3f9e 0%,#3b66f5 62%,#6d8dff 100%);
-    box-shadow:0 1px 2px rgba(20,22,26,.06),0 12px 24px -18px rgba(59,102,245,.95);
-    transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease;}
-  .bm-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 2px,rgba(255,255,255,0) 2px 12px);
-    -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 60%);mask-image:linear-gradient(90deg,#000 0%,transparent 60%);}
-  .bm-card::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;z-index:3;pointer-events:none;
-    background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.24) 50%,rgba(255,255,255,0) 100%);
-    transform:skewX(-18deg);animation:bmShine 7s ease-in-out 1s infinite;}
-  @keyframes bmShine{0%,72%{transform:translateX(0) skewX(-18deg);}100%{transform:translateX(560%) skewX(-18deg);}}
-  .bm-card:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(20,22,26,.06),0 16px 28px -18px rgba(59,102,245,1);}
-  .bm-card:active{transform:scale(.99);}
+  .bm-card{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 14px 12px 18px;overflow:hidden;cursor:pointer;
+    text-align:left;font:inherit;color:#ffffff;border:none;border-radius:20px;-webkit-tap-highlight-color:transparent;
+    background:linear-gradient(118deg,#2a3f9e 0%,#3b66f5 55%,#6d8dff 100%);
+    box-shadow:0 1px 2px rgba(20,22,26,.06),0 12px 26px -18px rgba(59,102,245,.75);
+    transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;}
+  .bm-card::before{content:"";position:absolute;right:-60px;top:-80px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.24) 0%,rgba(255,255,255,0) 68%);pointer-events:none;}
+  .bm-card:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(20,22,26,.06),0 16px 30px -16px rgba(59,102,245,.85);}
+  .bm-card:active{transform:translateY(0) scale(.99);}
   .bm-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
-  .bm-sticker{position:relative;flex:0 0 auto;width:48px;height:48px;border-radius:50%;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    background:#ff5a4e;color:#ffffff;rotate:-8deg;box-shadow:0 0 0 2.5px #ffffff,0 6px 12px -6px rgba(20,22,26,.55);}
-  .bm-sticker::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1.2px dashed rgba(255,255,255,.75);}
-  .bm-sticker small{font-size:7.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;}
-  .bm-sticker b{font-size:12px;font-weight:900;line-height:1.05;letter-spacing:-.02em;white-space:nowrap;}
-  .bm-sticker.is-long b{font-size:10px;}
-  .bm-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;}
-  .bm-title{font-size:15.5px;font-weight:900;line-height:1.1;letter-spacing:-.015em;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .bm-sub{font-size:12px;font-weight:600;line-height:1.25;color:#ffffff;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .bm-thumbs{flex:0 0 auto;display:flex;align-items:center;padding-right:2px;}
-  .bm-thumb{position:relative;display:block;width:40px;height:40px;border-radius:11px;overflow:hidden;
-    background:rgba(255,255,255,.22);box-shadow:0 0 0 2px #ffffff,0 6px 12px -6px rgba(20,22,26,.5);}
+  .bm-txt{position:relative;z-index:1;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;}
+  .bm-title{font-size:18px;font-weight:800;line-height:1.08;letter-spacing:-.01em;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bm-sub{font-size:12px;font-weight:600;line-height:1.3;color:#ffffff;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bm-thumbs{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;padding:3px 2px 3px 0;}
+  .bm-thumb{position:relative;display:block;flex:0 0 auto;width:44px;height:44px;border-radius:12px;overflow:hidden;
+    background:rgba(255,255,255,.22);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 8px 18px -6px rgba(20,22,26,.45);}
   .bm-thumb.has-img{background:#ffffff;}
   .bm-thumb img{display:block;width:100%;height:100%;object-fit:cover;}
-  .bm-thumb + .bm-thumb{margin-left:-13px;}
-  .bm-thumb:nth-child(1){rotate:-8deg;}
-  .bm-thumb:nth-child(2){translate:0 -3px;z-index:1;}
-  .bm-thumb:nth-child(3){rotate:8deg;z-index:2;}
+  .bm-thumb + .bm-thumb{margin-left:-12px;}
+  .bm-thumb:nth-child(1){transform:rotate(-7deg) translateY(3px);}
+  .bm-thumb:nth-child(2){transform:translateY(-4px);z-index:1;}
+  .bm-thumb:nth-child(3){transform:rotate(7deg) translateY(3px);z-index:2;}
   .bm-thumb:nth-child(n+4){display:none;}
-  .bm-go{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+  .bm-go{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;
     background:rgba(255,255,255,.2);color:#ffffff;}
   .bm-go svg{display:block;transition:transform .2s ease;}
-  .bm-card:hover .bm-go svg{transform:translateX(2px);}
-  @media (max-width:430px){
-    .bm-card{gap:10px;}
+  .bm-card:hover .bm-go svg{transform:translateX(3px);}
+  @media (max-width:360px){
+    .bm-card{gap:10px;padding-left:16px;}
     .bm-go{display:none;}
+    .bm-title{font-size:16px;}
+    .bm-thumb{width:38px;height:38px;border-radius:11px;}
+    .bm-thumb + .bm-thumb{margin-left:-13px;}
   }
-  @media (prefers-reduced-motion:reduce){
-    .bb-card,.bm-card,.bb-cta svg,.bm-go svg{transition:none;}
-    .bb-card::after,.bm-card::after,.bb-thumb,.bb-sticker{animation:none;}
-  }
+  @media (prefers-reduced-motion:reduce){ .bb-card,.bb-cta svg,.bm-card,.bm-go svg{transition:none;} }
 
   /* ---------- Fits: Outfits mit Punkten ---------- */
   #fitsRoot.collection-section{margin:34px auto 0;}
@@ -1355,43 +1305,30 @@
   body.budget-view #priceFilterWrap{display:none;}
   @media (min-width:850px){
     .budget-banner-wrap{max-width:1000px;}
-    /* Bildschirm: Text links untereinander, rechts die Produkte in einer Reihe */
-    .bb-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k th" "t th" "ch th" "c th";
-      column-gap:32px;padding:28px 30px 28px 36px;}
-    .bb-title{margin-top:12px;font-size:44px;}
-    .bb-t1,.bb-t2{display:inline;}
-    .bb-t1::after{content:" ";}
-    .bb-chips{margin-top:14px;}
-    .bb-chip{font-size:12.5px;padding:6px 11px;}
-    .bb-cta{justify-self:start;height:46px;margin-top:18px;padding:0 24px;font-size:15px;}
-    .bb-thumbs{display:flex;align-items:center;gap:12px;width:auto;height:auto;padding:14px 10px 6px 0;}
-    .bb-thumb,.bb-thumb:nth-child(n){position:relative;left:auto;top:auto;display:block;width:88px;height:88px;border-radius:18px;rotate:none;}
-    .bb-thumb:nth-child(even){top:-10px;}
-    .bb-thumb:nth-child(n+5){display:none;}
+    /* Bildschirm: Text links untereinander, rechts 5 Produkte in einer Reihe */
+    .bb-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k th" "t th" "s th" "c th";
+      column-gap:24px;padding:24px 24px 24px 32px;}
+    .bb-title{font-size:31px;}
+    .bb-sub{margin-top:6px;font-size:13.5px;}
+    .bb-kicker{font-size:11px;}
+    .bb-cta{justify-self:start;align-self:start;width:auto;height:auto;margin-top:12px;padding:0;background:none;border-radius:0;font-size:14px;}
+    .bb-cta-t{display:inline;}
+    .bb-thumbs{align-self:center;padding:0;}
+    .bb-thumb,.bb-thumb:nth-child(n){display:block;width:94px;height:94px;border-radius:16px;transform:none;}
+    .bb-thumb + .bb-thumb{margin-left:10px;}
     .bb-price{font-size:11.5px;left:6px;bottom:6px;padding:3px 8px;}
-    .bb-sticker{top:-4px;right:auto;left:-34px;width:74px;height:74px;rotate:-12deg;animation-name:bbWiggleL;}
-    .bb-sticker small{font-size:10px;}
-    .bb-sticker b{font-size:18px;}
-    .bb-sticker.is-long b{font-size:15px;}
-    .bm-card{padding:12px 16px 12px 12px;gap:14px;}
-    .bm-title{font-size:16.5px;}
-    .bm-sub{font-size:12.5px;}
-    .bm-thumb{width:46px;height:46px;}
-    .bm-thumb:nth-child(n){display:block;rotate:none;translate:none;}
-    .bm-thumb:nth-child(even){translate:0 -3px;}
-    .bm-thumb + .bm-thumb{margin-left:-10px;}
-    .bm-thumb:nth-child(1){z-index:1;}.bm-thumb:nth-child(2){z-index:2;}.bm-thumb:nth-child(3){z-index:3;}.bm-thumb:nth-child(4){z-index:4;}.bm-thumb:nth-child(5){z-index:5;}
-    .bb-thumbs{padding-left:30px;}
+    .bm-card{gap:16px;padding:14px 20px 14px 28px;}
+    .bm-title{font-size:20px;}
+    .bm-sub{font-size:13px;}
+    .bm-thumbs{padding:0;}
+    .bm-thumb,.bm-thumb:nth-child(n){display:block;width:52px;height:52px;border-radius:14px;transform:none;}
+    .bm-thumb + .bm-thumb{margin-left:8px;}
     .budget-bar{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:18px;align-items:center;}
     .bud-slider{margin-bottom:0;}
     .bud-chips{flex-wrap:wrap;}
   }
-  @media (min-width:1075px){
-    .budget-banner-wrap{max-width:1200px;}
-    .bb-thumb,.bb-thumb:nth-child(n){width:100px;height:100px;}
-    .bb-thumb:nth-child(5){display:block;}
-  }
-  @media (min-width:1285px){ .budget-banner-wrap{max-width:1400px;} .bb-thumb,.bb-thumb:nth-child(n){width:108px;height:108px;} }
+  @media (min-width:1075px){ .budget-banner-wrap{max-width:1200px;} }
+  @media (min-width:1285px){ .budget-banner-wrap{max-width:1400px;} }
   /* Trends-Leiste: gleiche Breite/Raster wie die Kategorie-Reihen, aber als
      einzelner Block ueber den Style-Bannern (die :first-/:last-child-Regeln der
      Kategorie-Reihen sollen hier nicht greifen). */
@@ -2375,7 +2312,7 @@ document.body.classList.add("creator-loading");
 const I18N = {
   de: {
     name:"Deutsch", searchRecent:"Zuletzt gesucht", searchClearAll:"L\u00f6schen", searchForget:"Eintrag entfernen", searchResultsLabel:"Ergebnisse", searchClearInput:"Eingabe l\u00f6schen", searchStart:"Tipp einen Begriff ein \u2014 Produktname, Kategorie oder Style.", wishlist:"Wunschliste", wishEyebrow:"Gemerkt", wishEmpty:"Noch nichts gemerkt. Tipp auf das Herz an einem Produkt, um es hier zu sammeln.", currencyLabel:"Währung wählen", verified:"Verifiziert von StyleFinder",
-    eyebrow:"Meistverkauft", title:"Trends", collectionEyebrow:"Kategorie", stylesEyebrow:"Entdecken", stylesTitle:"Styles", trendsEyebrow:"Meistgeklickt", trendsEmpty:"Noch keine Trends \u2014 sie erscheinen, sobald Produkte oft angeklickt werden.", budgetKicker:"G\u00fcnstig shoppen", budgetCta:"Jetzt sparen", budgetFromWord:"ab", budgetMiniSub:"{n} Teile in {s}", budgetMiniLabel:"Budget Finds in {s} \u00f6ffnen", budgetStyleClear:"Style-Filter entfernen", budgetAllFinds:"Alle Budget Finds zeigen", budgetOpenLabel:"Budget Finds \u00f6ffnen", budgetClothes:"Kleidung bis {p}", budgetShoes:"Schuhe bis {p}", budgetJackets:"Jacken bis {p}", budgetYour:"Dein Budget", budgetUpTo:"bis {p}", budgetEmpty:"Keine Budget-Produkte bis {p} \u2014 schieb den Regler etwas h\u00f6her.", budgetNone:"Hier gibt es gerade keine Budget-Produkte.", budgetReset:"Ganzes Budget zeigen", fitsEyebrow:"Outfits", fitsTitle:"Fits", fitsPiece:"1 Teil", fitsPieces:"{n} Teile", fitsInLook:"Im Look", fitsTotal:"zusammen {p}", fitsOpen:"Outfit ansehen", fitsEmpty:"Hier gibt es noch keine Fits.", fitsHint:"Tippe auf die Punkte", fitsPrev:"Vorheriges Outfit", fitsNext:"Nächstes Outfit", styleOpenLabel:"Style \u00f6ffnen", photoBtn:"Mit Foto suchen", photoTitle:"Foto-Suche", photoPrivacy:"Dein Foto bleibt auf deinem Ger\u00e4t.", photoResults:"\u00c4hnliche Produkte", photoRemove:"Foto entfernen", photoBusy:"Foto wird analysiert \u2026", photoNone:"Dazu haben wir keine \u00e4hnlichen Produkte gefunden.", photoError:"Das Foto konnte nicht verarbeitet werden. Probier ein anderes Bild.",
+    eyebrow:"Meistverkauft", title:"Trends", collectionEyebrow:"Kategorie", stylesEyebrow:"Entdecken", stylesTitle:"Styles", trendsEyebrow:"Meistgeklickt", trendsEmpty:"Noch keine Trends \u2014 sie erscheinen, sobald Produkte oft angeklickt werden.", budgetKicker:"G\u00fcnstig shoppen", budgetCta:"Entdecken", budgetFromWord:"ab", budgetMiniSub:"{n} Teile in {s}", budgetMiniLabel:"Budget Finds in {s} \u00f6ffnen", budgetStyleClear:"Style-Filter entfernen", budgetAllFinds:"Alle Budget Finds zeigen", budgetOpenLabel:"Budget Finds \u00f6ffnen", budgetClothes:"Kleidung bis {p}", budgetShoes:"Schuhe bis {p}", budgetJackets:"Jacken bis {p}", budgetYour:"Dein Budget", budgetUpTo:"bis {p}", budgetEmpty:"Keine Budget-Produkte bis {p} \u2014 schieb den Regler etwas h\u00f6her.", budgetNone:"Hier gibt es gerade keine Budget-Produkte.", budgetReset:"Ganzes Budget zeigen", fitsEyebrow:"Outfits", fitsTitle:"Fits", fitsPiece:"1 Teil", fitsPieces:"{n} Teile", fitsInLook:"Im Look", fitsTotal:"zusammen {p}", fitsOpen:"Outfit ansehen", fitsEmpty:"Hier gibt es noch keine Fits.", fitsHint:"Tippe auf die Punkte", fitsPrev:"Vorheriges Outfit", fitsNext:"Nächstes Outfit", styleOpenLabel:"Style \u00f6ffnen", photoBtn:"Mit Foto suchen", photoTitle:"Foto-Suche", photoPrivacy:"Dein Foto bleibt auf deinem Ger\u00e4t.", photoResults:"\u00c4hnliche Produkte", photoRemove:"Foto entfernen", photoBusy:"Foto wird analysiert \u2026", photoNone:"Dazu haben wir keine \u00e4hnlichen Produkte gefunden.", photoError:"Das Foto konnte nicht verarbeitet werden. Probier ein anderes Bild.",
     viewAll:"Alle ansehen \u2192", back:"\u2190 Zur\u00fcck",
     allEyebrow:"Komplette Auswahl", allTitle:"Alle Produkte", searchEyebrow:"Suche",
     buy:"Kaufen", styleAll:"ALLE",
@@ -2396,7 +2333,7 @@ const I18N = {
   },
   en: {
     name:"English", searchRecent:"Recent searches", searchClearAll:"Clear", searchForget:"Remove entry", searchResultsLabel:"Results", searchClearInput:"Clear input", searchStart:"Start typing \u2014 a product name, category or style.", wishlist:"Wishlist", wishEyebrow:"Saved", wishEmpty:"Nothing saved yet. Tap the heart on a product to collect it here.", currencyLabel:"Choose currency", verified:"Verified by StyleFinder",
-    eyebrow:"Best sellers", title:"Trending", collectionEyebrow:"Category", stylesEyebrow:"Discover", stylesTitle:"Styles", trendsEyebrow:"Most clicked", trendsEmpty:"No trends yet \u2014 they appear once products get clicked a lot.", budgetKicker:"Shop for less", budgetCta:"Shop the deals", budgetFromWord:"from", budgetMiniSub:"{n} items in {s}", budgetMiniLabel:"Open Budget Finds in {s}", budgetStyleClear:"Remove style filter", budgetAllFinds:"Show all Budget Finds", budgetOpenLabel:"Open Budget Finds", budgetClothes:"Clothing up to {p}", budgetShoes:"Shoes up to {p}", budgetJackets:"Jackets up to {p}", budgetYour:"Your budget", budgetUpTo:"up to {p}", budgetEmpty:"No budget picks up to {p} \u2014 move the slider up a little.", budgetNone:"No budget picks here right now.", budgetReset:"Show full budget", fitsEyebrow:"Outfits", fitsTitle:"Fits", fitsPiece:"1 item", fitsPieces:"{n} items", fitsInLook:"In this look", fitsTotal:"together {p}", fitsOpen:"View outfit", fitsEmpty:"No fits here yet.", fitsHint:"Tap the dots", fitsPrev:"Previous outfit", fitsNext:"Next outfit", styleOpenLabel:"Open style", photoBtn:"Search by photo", photoTitle:"Photo search", photoPrivacy:"Your photo stays on your device.", photoResults:"Similar products", photoRemove:"Remove photo", photoBusy:"Analysing photo \u2026", photoNone:"We found no similar products.", photoError:"The photo could not be processed. Try another image.",
+    eyebrow:"Best sellers", title:"Trending", collectionEyebrow:"Category", stylesEyebrow:"Discover", stylesTitle:"Styles", trendsEyebrow:"Most clicked", trendsEmpty:"No trends yet \u2014 they appear once products get clicked a lot.", budgetKicker:"Shop for less", budgetCta:"Explore", budgetFromWord:"from", budgetMiniSub:"{n} items in {s}", budgetMiniLabel:"Open Budget Finds in {s}", budgetStyleClear:"Remove style filter", budgetAllFinds:"Show all Budget Finds", budgetOpenLabel:"Open Budget Finds", budgetClothes:"Clothing up to {p}", budgetShoes:"Shoes up to {p}", budgetJackets:"Jackets up to {p}", budgetYour:"Your budget", budgetUpTo:"up to {p}", budgetEmpty:"No budget picks up to {p} \u2014 move the slider up a little.", budgetNone:"No budget picks here right now.", budgetReset:"Show full budget", fitsEyebrow:"Outfits", fitsTitle:"Fits", fitsPiece:"1 item", fitsPieces:"{n} items", fitsInLook:"In this look", fitsTotal:"together {p}", fitsOpen:"View outfit", fitsEmpty:"No fits here yet.", fitsHint:"Tap the dots", fitsPrev:"Previous outfit", fitsNext:"Next outfit", styleOpenLabel:"Open style", photoBtn:"Search by photo", photoTitle:"Photo search", photoPrivacy:"Your photo stays on your device.", photoResults:"Similar products", photoRemove:"Remove photo", photoBusy:"Analysing photo \u2026", photoNone:"We found no similar products.", photoError:"The photo could not be processed. Try another image.",
     viewAll:"View all \u2192", back:"\u2190 Back",
     allEyebrow:"Full selection", allTitle:"All products", searchEyebrow:"Search",
     buy:"Buy", styleAll:"ALL",
@@ -2417,7 +2354,7 @@ const I18N = {
   },
   es: {
     name:"Espa\u00f1ol", searchRecent:"B\u00fasquedas recientes", searchClearAll:"Borrar", searchForget:"Quitar entrada", searchResultsLabel:"Resultados", searchClearInput:"Borrar entrada", searchStart:"Empieza a escribir: un producto, una categor\u00eda o un estilo.", wishlist:"Lista de deseos", wishEyebrow:"Guardados", wishEmpty:"Todav\u00eda no has guardado nada. Toca el coraz\u00f3n de un producto para a\u00f1adirlo aqu\u00ed.", currencyLabel:"Elegir moneda", verified:"Verificado por StyleFinder",
-    eyebrow:"M\u00e1s vendidos", title:"Tendencias", collectionEyebrow:"Categor\u00eda", stylesEyebrow:"Descubre", stylesTitle:"Estilos", trendsEyebrow:"M\u00e1s pulsados", trendsEmpty:"Todav\u00eda no hay tendencias: aparecen cuando los productos reciben muchos clics.", budgetKicker:"Compra barato", budgetCta:"Ver chollos", budgetFromWord:"desde", budgetMiniSub:"{n} art\u00edculos en {s}", budgetMiniLabel:"Abrir Budget Finds en {s}", budgetStyleClear:"Quitar filtro de estilo", budgetAllFinds:"Ver todos los Budget Finds", budgetOpenLabel:"Abrir Budget Finds", budgetClothes:"Ropa hasta {p}", budgetShoes:"Zapatos hasta {p}", budgetJackets:"Chaquetas hasta {p}", budgetYour:"Tu presupuesto", budgetUpTo:"hasta {p}", budgetEmpty:"No hay productos econ\u00f3micos hasta {p}: sube un poco el control.", budgetNone:"Ahora mismo no hay productos econ\u00f3micos aqu\u00ed.", budgetReset:"Ver todo el presupuesto", fitsEyebrow:"Outfits", fitsTitle:"Fits", fitsPiece:"1 prenda", fitsPieces:"{n} prendas", fitsInLook:"En este look", fitsTotal:"en total {p}", fitsOpen:"Ver outfit", fitsEmpty:"Aún no hay fits.", fitsHint:"Toca los puntos", fitsPrev:"Outfit anterior", fitsNext:"Siguiente outfit", styleOpenLabel:"Abrir estilo", photoBtn:"Buscar con una foto", photoTitle:"B\u00fasqueda por foto", photoPrivacy:"Tu foto no sale de tu dispositivo.", photoResults:"Productos similares", photoRemove:"Quitar foto", photoBusy:"Analizando la foto \u2026", photoNone:"No encontramos productos similares.", photoError:"No se pudo procesar la foto. Prueba con otra imagen.",
+    eyebrow:"M\u00e1s vendidos", title:"Tendencias", collectionEyebrow:"Categor\u00eda", stylesEyebrow:"Descubre", stylesTitle:"Estilos", trendsEyebrow:"M\u00e1s pulsados", trendsEmpty:"Todav\u00eda no hay tendencias: aparecen cuando los productos reciben muchos clics.", budgetKicker:"Compra barato", budgetCta:"Descubrir", budgetFromWord:"desde", budgetMiniSub:"{n} art\u00edculos en {s}", budgetMiniLabel:"Abrir Budget Finds en {s}", budgetStyleClear:"Quitar filtro de estilo", budgetAllFinds:"Ver todos los Budget Finds", budgetOpenLabel:"Abrir Budget Finds", budgetClothes:"Ropa hasta {p}", budgetShoes:"Zapatos hasta {p}", budgetJackets:"Chaquetas hasta {p}", budgetYour:"Tu presupuesto", budgetUpTo:"hasta {p}", budgetEmpty:"No hay productos econ\u00f3micos hasta {p}: sube un poco el control.", budgetNone:"Ahora mismo no hay productos econ\u00f3micos aqu\u00ed.", budgetReset:"Ver todo el presupuesto", fitsEyebrow:"Outfits", fitsTitle:"Fits", fitsPiece:"1 prenda", fitsPieces:"{n} prendas", fitsInLook:"En este look", fitsTotal:"en total {p}", fitsOpen:"Ver outfit", fitsEmpty:"Aún no hay fits.", fitsHint:"Toca los puntos", fitsPrev:"Outfit anterior", fitsNext:"Siguiente outfit", styleOpenLabel:"Abrir estilo", photoBtn:"Buscar con una foto", photoTitle:"B\u00fasqueda por foto", photoPrivacy:"Tu foto no sale de tu dispositivo.", photoResults:"Productos similares", photoRemove:"Quitar foto", photoBusy:"Analizando la foto \u2026", photoNone:"No encontramos productos similares.", photoError:"No se pudo procesar la foto. Prueba con otra imagen.",
     viewAll:"Ver todo \u2192", back:"\u2190 Volver",
     allEyebrow:"Selecci\u00f3n completa", allTitle:"Todos los productos", searchEyebrow:"B\u00fasqueda",
     buy:"Comprar", styleAll:"TODO",
@@ -2438,7 +2375,7 @@ const I18N = {
   },
   fr: {
     name:"Fran\u00e7ais", searchRecent:"Recherches r\u00e9centes", searchClearAll:"Effacer", searchForget:"Supprimer l\u2019entr\u00e9e", searchResultsLabel:"R\u00e9sultats", searchClearInput:"Effacer la saisie", searchStart:"Commencez \u00e0 taper : un produit, une cat\u00e9gorie ou un style.", wishlist:"Liste de souhaits", wishEyebrow:"Enregistr\u00e9s", wishEmpty:"Rien d\u2019enregistr\u00e9 pour l\u2019instant. Touchez le c\u0153ur d\u2019un produit pour l\u2019ajouter ici.", currencyLabel:"Choisir la devise", verified:"V\u00e9rifi\u00e9 par StyleFinder",
-    eyebrow:"Meilleures ventes", title:"Tendances", collectionEyebrow:"Cat\u00e9gorie", stylesEyebrow:"D\u00e9couvrir", stylesTitle:"Styles", trendsEyebrow:"Les plus cliqu\u00e9s", trendsEmpty:"Pas encore de tendances\u00a0: elles apparaissent quand les produits sont beaucoup cliqu\u00e9s.", budgetKicker:"Petits prix", budgetCta:"Voir les bons plans", budgetFromWord:"d\u00e8s", budgetMiniSub:"{n} articles en {s}", budgetMiniLabel:"Ouvrir Budget Finds en {s}", budgetStyleClear:"Retirer le filtre de style", budgetAllFinds:"Voir tous les Budget Finds", budgetOpenLabel:"Ouvrir Budget Finds", budgetClothes:"V\u00eatements jusqu\u2019\u00e0 {p}", budgetShoes:"Chaussures jusqu\u2019\u00e0 {p}", budgetJackets:"Vestes jusqu\u2019\u00e0 {p}", budgetYour:"Ton budget", budgetUpTo:"jusqu\u2019\u00e0 {p}", budgetEmpty:"Aucun petit prix jusqu\u2019\u00e0 {p} \u2014 monte un peu le curseur.", budgetNone:"Aucun petit prix ici pour le moment.", budgetReset:"Voir tout le budget", fitsEyebrow:"Tenues", fitsTitle:"Fits", fitsPiece:"1 pièce", fitsPieces:"{n} pièces", fitsInLook:"Dans ce look", fitsTotal:"au total {p}", fitsOpen:"Voir la tenue", fitsEmpty:"Pas encore de fits.", fitsHint:"Touche les points", fitsPrev:"Tenue précédente", fitsNext:"Tenue suivante", styleOpenLabel:"Ouvrir le style", photoBtn:"Rechercher par photo", photoTitle:"Recherche par photo", photoPrivacy:"Ta photo reste sur ton appareil.", photoResults:"Produits similaires", photoRemove:"Retirer la photo", photoBusy:"Analyse de la photo \u2026", photoNone:"Aucun produit similaire trouv\u00e9.", photoError:"La photo n\u2019a pas pu \u00eatre trait\u00e9e. Essaie une autre image.",
+    eyebrow:"Meilleures ventes", title:"Tendances", collectionEyebrow:"Cat\u00e9gorie", stylesEyebrow:"D\u00e9couvrir", stylesTitle:"Styles", trendsEyebrow:"Les plus cliqu\u00e9s", trendsEmpty:"Pas encore de tendances\u00a0: elles apparaissent quand les produits sont beaucoup cliqu\u00e9s.", budgetKicker:"Petits prix", budgetCta:"D\u00e9couvrir", budgetFromWord:"d\u00e8s", budgetMiniSub:"{n} articles en {s}", budgetMiniLabel:"Ouvrir Budget Finds en {s}", budgetStyleClear:"Retirer le filtre de style", budgetAllFinds:"Voir tous les Budget Finds", budgetOpenLabel:"Ouvrir Budget Finds", budgetClothes:"V\u00eatements jusqu\u2019\u00e0 {p}", budgetShoes:"Chaussures jusqu\u2019\u00e0 {p}", budgetJackets:"Vestes jusqu\u2019\u00e0 {p}", budgetYour:"Ton budget", budgetUpTo:"jusqu\u2019\u00e0 {p}", budgetEmpty:"Aucun petit prix jusqu\u2019\u00e0 {p} \u2014 monte un peu le curseur.", budgetNone:"Aucun petit prix ici pour le moment.", budgetReset:"Voir tout le budget", fitsEyebrow:"Tenues", fitsTitle:"Fits", fitsPiece:"1 pièce", fitsPieces:"{n} pièces", fitsInLook:"Dans ce look", fitsTotal:"au total {p}", fitsOpen:"Voir la tenue", fitsEmpty:"Pas encore de fits.", fitsHint:"Touche les points", fitsPrev:"Tenue précédente", fitsNext:"Tenue suivante", styleOpenLabel:"Ouvrir le style", photoBtn:"Rechercher par photo", photoTitle:"Recherche par photo", photoPrivacy:"Ta photo reste sur ton appareil.", photoResults:"Produits similaires", photoRemove:"Retirer la photo", photoBusy:"Analyse de la photo \u2026", photoNone:"Aucun produit similaire trouv\u00e9.", photoError:"La photo n\u2019a pas pu \u00eatre trait\u00e9e. Essaie une autre image.",
     viewAll:"Tout voir \u2192", back:"\u2190 Retour",
     allEyebrow:"S\u00e9lection compl\u00e8te", allTitle:"Tous les produits", searchEyebrow:"Recherche",
     buy:"Acheter", styleAll:"TOUT",
@@ -4572,7 +4509,6 @@ document.getElementById("budChips").addEventListener("click", e => {
 });
 
 // ---- Banner auf der Startseite (gross) und den Style-Seiten (klein) ----
-const BB_ICON_TAG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg>';
 const BB_ICON_PFEIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const budgetNum = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; };
 function readBudgetCache(creatorId){
@@ -4637,16 +4573,6 @@ function openBudget(style){
   if(location.hash === "#budget") applyView(true);
   else location.hash = "#budget";   // loest applyView ueber hashchange aus
 }
-// "Kleidung bis 30 €" -- Preis fett
-function budgetChipHtml(text, wert){
-  const [vor, nach = ""] = String(text).split("{p}");
-  return `<span class="bb-chip">${aesc(vor.trimEnd())}<b>${aesc(formatPrice(wert))}</b>${aesc(nach)}</span>`;
-}
-function budgetStickerHtml(cls, min){
-  if(!(min > 0)) return "";
-  const p = formatPrice(min);
-  return `<span class="${cls}${p.length > 6 ? " is-long" : ""}"><small>${aesc(T().budgetFromWord)}</small><b>${aesc(p)}</b></span>`;
-}
 // Bildfelder: immer n Felder -- fehlende Bilder bleiben leer, damit der Banner
 // beim Nachladen nicht seine Form aendert.
 function budgetThumbsHtml(cls, items, n, mitPreis){
@@ -4666,25 +4592,23 @@ function renderBudgetBanner(){
   // Sicher bekannt, dass es keine Budget-Produkte gibt -> kein Banner
   const leer = !!budgetPreview && budgetPreview.items.length === 0;
   const items = (budgetPreview ? budgetPreview.items : []).slice(0, 5);
-  const min = budgetPreview ? budgetPreview.min : null;
   const sub = budgetSubText();
-  const sig = [lang, currency, sub, leer, min, items.map(x => x.id + ":" + x.price + ":" + x.img).join(",")].join("|");
+  const sig = [lang, currency, sub, leer, items.map(x => x.id + ":" + x.price + ":" + x.img).join(",")].join("|");
   if(sig !== budgetBannerSig){
     budgetBannerSig = sig;
     budgetBannerRoot.innerHTML = "";
     if(!leer){
-      const kleidung = Math.max(...BUDGET_CLOTHES.map(k => budgetLimitOf(k)));
       const card = document.createElement("button");
       card.type = "button";
       card.className = "bb-card";
-      card.setAttribute("aria-label", `${t.budgetOpenLabel}: ${sub}${min > 0 ? " \u00b7 " + t.budgetFromWord + " " + formatPrice(min) : ""}`);
+      card.setAttribute("aria-label", `${t.budgetOpenLabel}: ${sub}`);
       card.innerHTML = `
         <span class="bb-inner">
-          <span class="bb-kicker">${BB_ICON_TAG}${aesc(t.budgetKicker)}</span>
-          <span class="bb-title"><span class="bb-t1">Budget</span><span class="bb-t2"><span>Finds</span></span></span>
-          <span class="bb-chips">${budgetChipHtml(t.budgetClothes, kleidung)}${budgetChipHtml(t.budgetShoes, budgetLimitOf("shoes"))}${budgetChipHtml(t.budgetJackets, budgetLimitOf("jackets"))}</span>
-          <span class="bb-cta">${aesc(t.budgetCta)}${BB_ICON_PFEIL}</span>
-          <span class="bb-thumbs" aria-hidden="true">${budgetThumbsHtml("bb-thumb", items, 5, true)}${budgetStickerHtml("bb-sticker", min)}</span>
+          <span class="bb-kicker">${aesc(t.budgetKicker)}</span>
+          <span class="bb-title">Budget Finds</span>
+          <span class="bb-sub">${aesc(sub)}</span>
+          <span class="bb-cta"><span class="bb-cta-t">${aesc(t.budgetCta)}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span>
+          <span class="bb-thumbs" aria-hidden="true">${budgetThumbsHtml("bb-thumb", items, 5, true)}</span>
         </span>`;
       card.addEventListener("click", () => openBudget());
       budgetBannerRoot.appendChild(card);
@@ -4779,7 +4703,7 @@ function renderBudgetMini(){
       card.type = "button";
       card.className = "bm-card";
       card.setAttribute("aria-label", `${fill(t.budgetMiniLabel, { s: style })}: ${sub}${e.min > 0 ? " \u00b7 " + t.budgetFromWord + " " + formatPrice(e.min) : ""}`);
-      card.innerHTML = `${budgetStickerHtml("bm-sticker", e.min)}
+      card.innerHTML = `
         <span class="bm-txt"><span class="bm-title">Budget Finds</span><span class="bm-sub">${aesc(sub)}</span></span>
         <span class="bm-thumbs" aria-hidden="true">${budgetThumbsHtml("bm-thumb", items, Math.max(3, items.length), false)}</span>
         <span class="bm-go" aria-hidden="true">${BB_ICON_PFEIL}</span>`;
